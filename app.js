@@ -1,0 +1,878 @@
+/* ==========================================================================
+   CONFIGURACIÓN CENTRAL DE PERLIUX NAILS ART
+   Edita únicamente este bloque para actualizar datos, precios, horarios o URLs.
+   ========================================================================== */
+const CONFIG = {
+  brandName: 'Perliux Nails Art',
+  whatsappNumber: '524492059506',
+  whatsappDisplay: '449 205 9506',
+
+  // Pega aquí el atributo src del <iframe> de tu Google Calendar público.
+  // mode=WEEK muestra por defecto la vista semanal; puedes cambiarlo a AGENDA o MONTH si prefieres.
+  // Cambia a false si prefieres ocultar el cuadro de Google Calendar cuando ya uses googleCalendarJsonUrl.
+  showCalendarEmbed: false,
+  googleCalendarEmbedUrl: 'https://calendar.google.com/calendar/embed?src=dd6dd1c588c6312aaffb2f17ce10fd1e9a1513abb7cd546b539a7b561242d12d%40group.calendar.google.com&ctz=America%2FMexico_City&mode=WEEK&showTitle=0&showPrint=0&showCalendars=0',
+
+  // Opcional: enlace público .ics o JSON (Google Apps Script) para sincronizar horarios ocupados automáticamente.
+  googleCalendarIcsUrl: 'https://calendar.google.com/calendar/ical/dd6dd1c588c6312aaffb2f17ce10fd1e9a1513abb7cd546b539a7b561242d12d%40group.calendar.google.com/public/basic.ics',
+  googleCalendarJsonUrl: 'https://script.google.com/macros/s/AKfycbzk2Nyz_IILQLSJ18vjenngCT37haL6gH9sxqX_k34cP9ZQEtLkk06KRb1Sn1ip1eM/exec',
+
+  // Pega aquí el src del <iframe> de Google Maps y el enlace directo para abrir la app.
+  googleMapsEmbedUrl: 'https://maps.google.com/maps?q=21.853132435044216,-102.32222287143973+(Perliux+Nails+Art)&hl=es&z=17&output=embed',
+  googleMapsDirectUrl: 'https://maps.app.goo.gl/BDaBxZ12sxt3kALd6',
+  studioAddress: 'José María González Bocanegra 908, José López Portillo, 20206 Aguascalientes, Ags.',
+
+  businessHours: 'Horario variable según calendario · Consulta disponibilidad',
+  closedDays: [0], // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+  closedDates: [], // Fechas específicas cerradas, ej. ['2026-12-25', '2027-01-01']
+
+  instagramHandle: '@perliux.nails',
+  instagramUrl: 'https://www.instagram.com/perliux.nails/',
+
+  timeSlots: [
+    '10:00 AM',
+    '11:00 AM',
+    '12:00 PM',
+    '1:00 PM',
+    '2:00 PM',
+    '3:00 PM',
+    '4:00 PM',
+    '5:00 PM',
+    '6:00 PM',
+    '7:00 PM'
+  ],
+
+  // Horarios personalizados por fecha ('YYYY-MM-DD': ['11:00 AM', '2:00 PM']) cuando un día tenga horario distinto.
+  customDaySlots: {},
+
+  // Respaldo visual manual de horarios ocupados por fecha ('YYYY-MM-DD': ['12:00 PM', ...]).
+  occupiedSlots: {},
+
+  services: [
+    {
+      id: 'unas-soft-gel',
+      category: 'unas',
+      name: 'Soft Gel & Arte 3D',
+      description: 'Extensión ligera y natural con diseño personalizado, moños o relieves 3D.',
+      duration: '1 h 45 min',
+      price: 480,
+      image: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg'
+    },
+    {
+      id: 'unas-perliux-chrome',
+      category: 'unas',
+      name: 'Set Perliux Chrome & Perlas',
+      description: 'Base nude/blush con aplicación de perlas, glitter fino y detalles en oro.',
+      duration: '2 h',
+      price: 550,
+      image: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg'
+    },
+    {
+      id: 'unas-aurora',
+      category: 'unas',
+      name: 'Efecto Aurora / Holográfico',
+      description: 'Acabado espejo tornasol de alto brillo sobre estructura almendra o stiletto.',
+      duration: '1 h 30 min',
+      price: 430,
+      image: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg'
+    },
+    {
+      id: 'unas-escultural-floral',
+      category: 'unas',
+      name: 'Acrílico Escultural Floral 3D',
+      description: 'Punta cuadrada o coffin con encapsulado, french y flores en relieve cristal.',
+      duration: '2 h 15 min',
+      price: 580,
+      image: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg'
+    },
+    {
+      id: 'pestanas-hibrido',
+      category: 'pestanas',
+      name: 'Volumen Hawaiano / Híbrido',
+      description: 'Efecto ligero y definido que aporta densidad manteniendo un look natural.',
+      duration: '1 h 45 min',
+      price: 520,
+      image: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg'
+    },
+    {
+      id: 'pestanas-mega',
+      category: 'pestanas',
+      name: 'Mega Volumen',
+      description: 'Abanicos tupidos de curvatura profunda para una mirada intensa y glamurosa.',
+      duration: '2 h 15 min',
+      price: 680,
+      image: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg'
+    },
+    {
+      id: 'pestanas-wispy-color',
+      category: 'pestanas',
+      name: 'Diseño Wispy & Color Pop',
+      description: 'Textura con picos estilizados y destellos de color opcional en comisuras.',
+      duration: '2 h',
+      price: 600,
+      image: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg'
+    },
+    {
+      id: 'cejas-laminado',
+      category: 'cejas',
+      name: 'Laminado de Cejas + Diseño',
+      description: 'Alaciado y direccionamiento del vello para cejas peinadas, definidas y con volumen.',
+      duration: '50 min',
+      price: 350,
+      image: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg'
+    },
+    {
+      id: 'paquete-mirada-manos',
+      category: 'paquetes',
+      name: 'Combo Perliux (Uñas + Pestañas)',
+      description: 'Set de uñas Soft Gel o Acrílico nivel 2 + extensión de pestañas híbridas.',
+      duration: '3 h 30 min',
+      price: 920,
+      image: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg'
+    },
+    {
+      id: 'paquete-full-glam',
+      category: 'paquetes',
+      name: 'Full Glam (Uñas + Pestañas + Cejas)',
+      description: 'Experiencia completa: diseño de uñas, pestañas a elegir y laminado de cejas.',
+      duration: '4 h',
+      price: 1190,
+      image: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg'
+    }
+  ],
+
+  gallery: [
+    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados' },
+    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado' },
+    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas' },
+    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen' },
+    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french' },
+    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave' },
+    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D' },
+    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida' },
+    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra' },
+    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida' },
+    { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', caption: 'Efecto concha perlado con flor 3D rosa' },
+    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel' },
+    { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', caption: 'French fucsia con pedrería y flor en relieve' },
+    { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', caption: 'Extensiones clásicas/híbridas de acabado natural' },
+    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado' }
+  ],
+
+  policies: [
+    {
+      title: 'Tolerancia de llegada',
+      content: 'Contamos con 15 minutos de tolerancia para respetar el tiempo de todas nuestras clientas. Pasado ese tiempo, la cita podrá reagendarse según disponibilidad.'
+    },
+    {
+      title: 'Anticipo para apartar cita',
+      content: 'Para confirmar tu espacio solicitamos un anticipo del 50% del costo total del servicio, el cual se descuenta del total el día de tu cita.'
+    },
+    {
+      title: 'Cambios y cancelaciones',
+      content: 'Agradecemos avisar con al menos 24 horas de anticipación si necesitas cambiar tu fecha u horario para poder conservar tu anticipo.'
+    }
+  ]
+};
+
+/* ==========================================================================
+   ESTADO DE LA APLICACIÓN
+   ========================================================================== */
+const STORAGE_KEY = 'perliux_booking_state_v1';
+
+const state = {
+  activeCategory: 'unas',
+  galleryFilter: 'all',
+  selectedServiceIds: [],
+  selectedDate: '',
+  selectedTime: '',
+  clientName: '',
+  icsOccupiedMap: {},
+  lightboxIndex: 0,
+  filteredGallery: []
+};
+
+/* ==========================================================================
+   UTILIDADES
+   ========================================================================== */
+function formatMXN(amount) {
+  return `$${Number(amount).toLocaleString('es-MX')} MXN`;
+}
+
+function toISODateLocal(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function parseISODateLocal(isoStr) {
+  if (!isoStr) return null;
+  const [y, m, d] = isoStr.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function formatReadableDate(isoStr) {
+  const date = parseISODateLocal(isoStr);
+  if (!date) return 'Por definir';
+  return date.toLocaleDateString('es-MX', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long'
+  });
+}
+
+function getNextAvailableDates(count = 7) {
+  const dates = [];
+  const cursor = new Date();
+  let guard = 0;
+  while (dates.length < count && guard < 45) {
+    const iso = toISODateLocal(cursor);
+    if (!CONFIG.closedDays.includes(cursor.getDay()) && !CONFIG.closedDates.includes(iso)) {
+      dates.push(new Date(cursor));
+    }
+    cursor.setDate(cursor.getDate() + 1);
+    guard += 1;
+  }
+  return dates;
+}
+
+function getSelectedServices() {
+  return CONFIG.services.filter((s) => state.selectedServiceIds.includes(s.id));
+}
+
+function isSlotOccupied(isoDate, timeLabel) {
+  const manual = CONFIG.occupiedSlots[isoDate] || [];
+  const fromIcs = state.icsOccupiedMap[isoDate] || [];
+  return manual.includes(timeLabel) || fromIcs.includes(timeLabel);
+}
+
+function buildWhatsAppUrl(customText) {
+  const text = encodeURIComponent(customText);
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${text}`;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        selectedServiceIds: state.selectedServiceIds,
+        selectedDate: state.selectedDate,
+        selectedTime: state.selectedTime,
+        clientName: state.clientName
+      })
+    );
+  } catch {
+    // Ignore storage quota/privacy errors
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.selectedServiceIds)) {
+      const validIds = new Set(CONFIG.services.map((s) => s.id));
+      state.selectedServiceIds = parsed.selectedServiceIds.filter((id) => validIds.has(id));
+    }
+    if (typeof parsed.selectedDate === 'string') state.selectedDate = parsed.selectedDate;
+    if (typeof parsed.selectedTime === 'string') state.selectedTime = parsed.selectedTime;
+    if (typeof parsed.clientName === 'string') state.clientName = parsed.clientName;
+  } catch {
+    // Ignore malformed storage
+  }
+}
+
+/* ==========================================================================
+   LECTURA OPCIONAL DE GOOGLE CALENDAR (.ICS PÚBLICO)
+   ========================================================================== */
+function slotLabelTo24Hour(label) {
+  const match = label.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return null;
+  let hour = parseInt(match[1], 10);
+  const period = match[3].toUpperCase();
+  if (period === 'PM' && hour !== 12) hour += 12;
+  if (period === 'AM' && hour === 12) hour = 0;
+  return hour;
+}
+
+function parseIcsToOccupiedMap(icsText) {
+  const map = {};
+  const blocks = icsText.split('BEGIN:VEVENT').slice(1);
+  blocks.forEach((block) => {
+    const startMatch = block.match(/DTSTART(?:;[^:]*)?:(\d{8})T?(\d{4})?/);
+    if (!startMatch) return;
+    const rawDate = startMatch[1];
+    const isoDate = `${rawDate.slice(0, 4)}-${rawDate.slice(4, 6)}-${rawDate.slice(6, 8)}`;
+    const rawTime = startMatch[2];
+    if (!rawTime) return;
+    const eventHour = parseInt(rawTime.slice(0, 2), 10);
+    const matchingSlot = CONFIG.timeSlots.find((slot) => slotLabelTo24Hour(slot) === eventHour);
+    if (matchingSlot) {
+      if (!map[isoDate]) map[isoDate] = [];
+      if (!map[isoDate].includes(matchingSlot)) map[isoDate].push(matchingSlot);
+    }
+  });
+  return map;
+}
+
+async function syncPublicIcsIfConfigured() {
+  if (CONFIG.googleCalendarJsonUrl) {
+    try {
+      const res = await fetch(CONFIG.googleCalendarJsonUrl);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.occupiedSlots === 'object') {
+          state.icsOccupiedMap = data.occupiedSlots;
+          if (Array.isArray(data.closedDates)) {
+            CONFIG.closedDates = [...new Set([...CONFIG.closedDates, ...data.closedDates])];
+            renderQuickDates();
+          }
+          renderTimeSlots();
+          return;
+        }
+      }
+    } catch {
+      // Fallback to ICS or manual occupiedSlots
+    }
+  }
+
+  if (!CONFIG.googleCalendarIcsUrl) return;
+  try {
+    const res = await fetch(CONFIG.googleCalendarIcsUrl);
+    if (!res.ok) return;
+    const text = await res.text();
+    state.icsOccupiedMap = parseIcsToOccupiedMap(text);
+    renderTimeSlots();
+  } catch {
+    // Graceful fallback to manual CONFIG.occupiedSlots when CORS or network blocks ICS
+  }
+}
+
+/* ==========================================================================
+   RENDERIZADO DE SECCIONES
+   ========================================================================== */
+function renderServices() {
+  const grid = document.getElementById('services-grid');
+  const items = CONFIG.services.filter((s) => s.category === state.activeCategory);
+
+  grid.innerHTML = items
+    .map((service, idx) => {
+      const isSelected = state.selectedServiceIds.includes(service.id);
+      return `
+        <article class="service-card reveal ${isSelected ? 'is-selected' : ''}" style="--reveal-delay: ${idx * 70}ms">
+          <div class="service-media">
+            <img
+              src="${service.image}"
+              alt="${service.name} en Perliux Nails Art"
+              class="service-img"
+              loading="lazy"
+            >
+            <span class="service-duration-pill">${service.duration}</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">${service.name}</h3>
+            <p class="service-desc">${service.description}</p>
+            <div class="service-footer">
+              <div class="service-price">
+                ${formatMXN(service.price)} <small>aprox.</small>
+              </div>
+              <button
+                type="button"
+                class="btn-select-service ${isSelected ? 'selected' : ''}"
+                data-service-id="${service.id}"
+                aria-pressed="${isSelected}"
+              >
+                ${isSelected ? '\u2713 Seleccionado' : 'Seleccionar'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  renderSelectionBar();
+  observeReveals();
+}
+
+function renderSelectionBar() {
+  const bar = document.getElementById('selection-summary-bar');
+  const countEl = document.getElementById('selection-count-label');
+  const totalEl = document.getElementById('selection-total-label');
+  const selected = getSelectedServices();
+
+  if (selected.length === 0) {
+    bar.classList.add('hidden');
+    return;
+  }
+
+  const total = selected.reduce((sum, item) => sum + item.price, 0);
+  countEl.textContent =
+    selected.length === 1
+      ? '1 servicio seleccionado'
+      : `${selected.length} servicios seleccionados`;
+  totalEl.textContent = `Total estimado: ${formatMXN(total)}`;
+  bar.classList.remove('hidden');
+}
+
+function renderSelectedServicesInBooking() {
+  const box = document.getElementById('selected-services-box');
+  const selected = getSelectedServices();
+
+  if (selected.length === 0) {
+    box.innerHTML = `
+      <div class="empty-selection-msg">
+        Aún no seleccionas servicios. Puedes elegirlos en el <a href="#servicios">menú de servicios</a> o indicarlo en WhatsApp.
+      </div>
+    `;
+    return;
+  }
+
+  box.innerHTML = selected
+    .map(
+      (s) => `
+      <span class="selected-chip">
+        <span>${s.name} · ${formatMXN(s.price)}</span>
+        <button type="button" data-remove-service="${s.id}" aria-label="Quitar ${s.name}">&times;</button>
+      </span>
+    `
+    )
+    .join('');
+}
+
+function renderQuickDates() {
+  const row = document.getElementById('quick-dates-row');
+  const dates = getNextAvailableDates(7);
+  const dateInput = document.getElementById('booking-date-input');
+
+  if (!state.selectedDate) {
+    state.selectedDate = toISODateLocal(dates[0]);
+  }
+  dateInput.min = toISODateLocal(new Date());
+  dateInput.value = state.selectedDate;
+
+  row.innerHTML = dates
+    .map((d) => {
+      const iso = toISODateLocal(d);
+      const dayShort = d.toLocaleDateString('es-MX', { weekday: 'short' }).replace('.', '');
+      const dayNum = d.getDate();
+      const active = iso === state.selectedDate;
+      return `
+        <button type="button" class="quick-date-pill ${active ? 'active' : ''}" data-quick-date="${iso}">
+          <span>${dayShort}</span>
+          <strong>${dayNum}</strong>
+        </button>
+      `;
+    })
+    .join('');
+}
+
+function renderTimeSlots() {
+  const grid = document.getElementById('time-slots-grid');
+  const selectedDateObj = parseISODateLocal(state.selectedDate);
+  const isClosed =
+    (selectedDateObj && CONFIG.closedDays.includes(selectedDateObj.getDay())) ||
+    CONFIG.closedDates.includes(state.selectedDate);
+  const feedback = document.getElementById('date-feedback');
+
+  if (isClosed) {
+    feedback.textContent = 'Este día el estudio permanece cerrado. Por favor elige otro día.';
+    feedback.classList.remove('hidden');
+    grid.innerHTML = '';
+    state.selectedTime = '';
+    updateBookingPreviewAndCta();
+    return;
+  }
+
+  feedback.classList.add('hidden');
+
+  const daySlots = CONFIG.customDaySlots[state.selectedDate] || CONFIG.timeSlots;
+
+  if (state.selectedTime && (isSlotOccupied(state.selectedDate, state.selectedTime) || !daySlots.includes(state.selectedTime))) {
+    state.selectedTime = '';
+  }
+
+  grid.innerHTML = daySlots
+    .map((slot) => {
+      const occupied = isSlotOccupied(state.selectedDate, slot);
+      const active = state.selectedTime === slot && !occupied;
+      return `
+        <button
+          type="button"
+          class="time-pill ${active ? 'active' : ''}"
+          data-time-slot="${slot}"
+          ${occupied ? 'disabled title="Horario ocupado"' : ''}
+        >
+          ${occupied ? `${slot} · Ocupado` : slot}
+        </button>
+      `;
+    })
+    .join('');
+
+  updateBookingPreviewAndCta();
+}
+
+function updateBookingPreviewAndCta() {
+  const preview = document.getElementById('booking-preview-card');
+  const cta = document.getElementById('booking-wa-cta');
+  const selected = getSelectedServices();
+
+  const total = selected.reduce((sum, s) => sum + s.price, 0);
+  const deposit = Math.round(total * 0.5);
+
+  const servicesText =
+    selected.length > 0
+      ? selected.map((s) => `${s.name} (${formatMXN(s.price)})`).join(', ')
+      : 'Por definir / Asesoría en estudio';
+  const dateText = formatReadableDate(state.selectedDate);
+  const timeText = state.selectedTime || 'Por definir';
+  const nameText = state.clientName.trim();
+
+  preview.innerHTML = `
+    <p><strong>Servicios:</strong> ${servicesText}</p>
+    ${selected.length > 0 ? `<p><strong>Anticipo (50%):</strong> ${formatMXN(deposit)} <small>(total est. ${formatMXN(total)})</small></p>` : ''}
+    <p><strong>Fecha:</strong> ${dateText}</p>
+    <p><strong>Horario:</strong> ${timeText}</p>
+    ${nameText ? `<p><strong>Nombre:</strong> ${nameText}</p>` : ''}
+  `;
+
+  const lines = [
+    '\u00A1Hola Perliux Nails Art! Me gustar\u00EDa agendar una cita \u2728',
+    nameText ? `\u2022 Nombre: ${nameText}` : null,
+    `\u2022 Servicio(s): ${selected.length > 0 ? selected.map((s) => s.name).join(', ') : 'Por definir'}`,
+    selected.length > 0 ? `\u2022 Anticipo (50%): ${formatMXN(deposit)}` : null,
+    `\u2022 Fecha deseada: ${dateText}`,
+    `\u2022 Horario deseado: ${timeText}`
+  ].filter(Boolean);
+
+  cta.href = buildWhatsAppUrl(lines.join('\n'));
+}
+
+function renderGallery() {
+  const track = document.getElementById('gallery-track');
+  state.filteredGallery =
+    state.galleryFilter === 'all'
+      ? CONFIG.gallery
+      : CONFIG.gallery.filter((item) => item.category === state.galleryFilter);
+
+  track.innerHTML = state.filteredGallery
+    .map(
+      (item, index) => `
+      <button
+        type="button"
+        class="gallery-item reveal"
+        style="--reveal-delay: ${(index % 4) * 70}ms"
+        data-gallery-index="${index}"
+        aria-label="Ver en grande: ${item.caption}"
+      >
+        <img src="${item.src}" alt="${item.caption}" loading="lazy">
+        <span class="gallery-caption-badge">${item.caption}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  observeReveals();
+}
+
+function renderEmbedsAndLocation() {
+  const gcalCard = document.querySelector('.booking-calendar-card');
+  const bookingLayout = document.querySelector('.booking-layout');
+  const gcalBox = document.getElementById('gcal-embed-container');
+
+  if (!CONFIG.showCalendarEmbed) {
+    gcalCard.classList.add('hidden');
+    bookingLayout.classList.add('single-column');
+  } else {
+    gcalCard.classList.remove('hidden');
+    bookingLayout.classList.remove('single-column');
+    if (CONFIG.googleCalendarEmbedUrl) {
+      gcalBox.innerHTML = `<iframe src="${CONFIG.googleCalendarEmbedUrl}" title="Calendario público de Perliux Nails Art" loading="lazy"></iframe>`;
+    } else {
+      gcalBox.innerHTML = `
+        <div class="embed-placeholder">
+          <strong>Espacio listo para Google Calendar</strong>
+          <p>Pega el enlace público de tu calendario en <code>CONFIG.googleCalendarEmbedUrl</code> dentro de <code>app.js</code> para mostrar tus espacios ocupados en tiempo real.</p>
+        </div>
+      `;
+    }
+  }
+
+  const gmapsBox = document.getElementById('gmaps-embed-container');
+  if (CONFIG.googleMapsEmbedUrl) {
+    gmapsBox.innerHTML = `<iframe src="${CONFIG.googleMapsEmbedUrl}" title="Ubicación de Perliux Nails Art en Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  } else {
+    gmapsBox.innerHTML = `
+      <div class="embed-placeholder">
+        <strong>Mapa de ubicación del estudio</strong>
+        <p>Pega la URL de inserción de Google Maps en <code>CONFIG.googleMapsEmbedUrl</code> dentro de <code>app.js</code>.</p>
+      </div>
+    `;
+  }
+
+  document.getElementById('studio-address-text').textContent = CONFIG.studioAddress;
+  document.getElementById('gmaps-direct-btn').href = CONFIG.googleMapsDirectUrl;
+  document.getElementById('studio-hours-text').textContent = CONFIG.businessHours;
+
+  const igLink = document.getElementById('info-ig-link');
+  igLink.textContent = CONFIG.instagramHandle;
+  igLink.href = CONFIG.instagramUrl;
+
+  const generalWa = buildWhatsAppUrl('\u00A1Hola Perliux Nails Art! Me gustar\u00EDa pedir informes sobre sus servicios \u2728');
+  document.getElementById('header-wa-btn').href = generalWa;
+  document.getElementById('floating-wa-btn').href = generalWa;
+  const infoWa = document.getElementById('info-wa-link');
+  infoWa.textContent = CONFIG.whatsappDisplay;
+  infoWa.href = generalWa;
+}
+
+function renderPolicies() {
+  const container = document.getElementById('policies-accordion');
+  container.innerHTML = CONFIG.policies
+    .map(
+      (policy, idx) => `
+      <div class="accordion-item ${idx === 0 ? 'open' : ''}">
+        <button type="button" class="accordion-trigger" aria-expanded="${idx === 0}">
+          <span>${policy.title}</span>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel" style="${idx === 0 ? 'max-height: 220px;' : ''}">
+          <p>${policy.content}</p>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+/* ==========================================================================
+   LIGHTBOX DE GALERÍA
+   ========================================================================== */
+function openLightbox(index) {
+  const modal = document.getElementById('lightbox-modal');
+  state.lightboxIndex = index;
+  updateLightboxView();
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const modal = document.getElementById('lightbox-modal');
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function updateLightboxView() {
+  const items = state.filteredGallery;
+  if (!items.length) return;
+  const item = items[state.lightboxIndex];
+  const img = document.getElementById('lightbox-img');
+  const caption = document.getElementById('lightbox-caption');
+  img.src = item.src;
+  img.alt = item.caption;
+  caption.textContent = item.caption;
+}
+
+function stepLightbox(delta) {
+  const total = state.filteredGallery.length;
+  if (!total) return;
+  state.lightboxIndex = (state.lightboxIndex + delta + total) % total;
+  updateLightboxView();
+}
+
+/* ==========================================================================
+   OBSERVADORES DE SCROLL (REVEAL & NAVEGACIÓN MÓVIL)
+   ========================================================================== */
+let revealObserverInstance = null;
+
+function observeReveals() {
+  const revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  if (!revealObserverInstance) {
+    revealObserverInstance = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+  }
+  revealEls.forEach((el) => revealObserverInstance.observe(el));
+}
+
+function initScrollObservers() {
+  observeReveals();
+
+  if ('IntersectionObserver' in window) {
+    const navTargets = ['inicio', 'servicios', 'citas', 'ubicacion'];
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          document.querySelectorAll('.bottom-nav-item').forEach((link) => {
+            link.classList.toggle('active', link.dataset.navTarget === id);
+          });
+        });
+      },
+      { rootMargin: '-40% 0px -45% 0px' }
+    );
+    navTargets.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) navObserver.observe(section);
+    });
+  }
+}
+
+/* ==========================================================================
+   EVENTOS E INICIALIZACIÓN
+   ========================================================================== */
+function bindEvents() {
+  // Service category tabs
+  document.querySelector('.tabs-scroll').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    state.activeCategory = btn.dataset.category;
+    document.querySelectorAll('.tab-btn').forEach((t) => {
+      const isActive = t === btn;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', String(isActive));
+    });
+    renderServices();
+  });
+
+  // Select / deselect service
+  document.getElementById('services-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-service-id]');
+    if (!btn) return;
+    const id = btn.dataset.serviceId;
+    const idx = state.selectedServiceIds.indexOf(id);
+    if (idx >= 0) {
+      state.selectedServiceIds.splice(idx, 1);
+    } else {
+      state.selectedServiceIds.push(id);
+    }
+    saveState();
+    renderServices();
+    renderSelectedServicesInBooking();
+    updateBookingPreviewAndCta();
+  });
+
+  // Remove service chip in booking
+  document.getElementById('selected-services-box').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-remove-service]');
+    if (!btn) return;
+    const id = btn.dataset.removeService;
+    state.selectedServiceIds = state.selectedServiceIds.filter((item) => item !== id);
+    saveState();
+    renderServices();
+    renderSelectedServicesInBooking();
+    updateBookingPreviewAndCta();
+  });
+
+  // Quick date pills
+  document.getElementById('quick-dates-row').addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-quick-date]');
+    if (!pill) return;
+    state.selectedDate = pill.dataset.quickDate;
+    saveState();
+    renderQuickDates();
+    renderTimeSlots();
+  });
+
+  // Native date input
+  document.getElementById('booking-date-input').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    state.selectedDate = e.target.value;
+    saveState();
+    renderQuickDates();
+    renderTimeSlots();
+  });
+
+  // Time slot pills
+  document.getElementById('time-slots-grid').addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-time-slot]');
+    if (!pill || pill.disabled) return;
+    state.selectedTime = pill.dataset.timeSlot;
+    saveState();
+    renderTimeSlots();
+  });
+
+  // Client name input
+  const nameInput = document.getElementById('client-name-input');
+  nameInput.value = state.clientName;
+  nameInput.addEventListener('input', (e) => {
+    state.clientName = e.target.value;
+    saveState();
+    updateBookingPreviewAndCta();
+  });
+
+  // Gallery filters
+  document.querySelector('.gallery-filters').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-gallery-filter]');
+    if (!chip) return;
+    state.galleryFilter = chip.dataset.galleryFilter;
+    document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+    renderGallery();
+  });
+
+  // Gallery lightbox open
+  document.getElementById('gallery-track').addEventListener('click', (e) => {
+    const item = e.target.closest('[data-gallery-index]');
+    if (!item) return;
+    openLightbox(Number(item.dataset.galleryIndex));
+  });
+
+  // Lightbox controls
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+  document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox-modal') closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('lightbox-modal');
+    if (modal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+
+  // Policies accordion
+  document.getElementById('policies-accordion').addEventListener('click', (e) => {
+    const trigger = e.target.closest('.accordion-trigger');
+    if (!trigger) return;
+    const item = trigger.parentElement;
+    const panel = item.querySelector('.accordion-panel');
+    const isOpen = item.classList.toggle('open');
+    trigger.setAttribute('aria-expanded', String(isOpen));
+    panel.style.maxHeight = isOpen ? `${panel.scrollHeight}px` : '0px';
+  });
+}
+
+function init() {
+  loadState();
+  renderEmbedsAndLocation();
+  renderServices();
+  renderGallery();
+  renderSelectedServicesInBooking();
+  renderQuickDates();
+  renderTimeSlots();
+  renderPolicies();
+  bindEvents();
+  initScrollObservers();
+  syncPublicIcsIfConfigured();
+}
+
+document.addEventListener('DOMContentLoaded', init);
