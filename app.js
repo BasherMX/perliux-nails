@@ -22,12 +22,16 @@ const CONFIG = {
   googleMapsDirectUrl: 'https://maps.app.goo.gl/BDaBxZ12sxt3kALd6',
   studioAddress: 'José María González Bocanegra 908, José López Portillo, 20206 Aguascalientes, Ags.',
 
-  businessHours: 'Horario variable según calendario · Consulta disponibilidad',
-  closedDays: [0], // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+  businessHours: 'Todos los días · Horario según disponibilidad',
+  closedDays: [], // Todos los días habilitados; los cierres se controlan desde Google Calendar o closedDates
   closedDates: [], // Fechas específicas cerradas, ej. ['2026-12-25', '2027-01-01']
 
-  instagramHandle: '@perliux.nails',
-  instagramUrl: 'https://www.instagram.com/perliux.nails/',
+  instagramHandle: '@perliux.nails_lashes',
+  instagramUrl: 'https://www.instagram.com/perliux.nails_lashes/?hl=es-la',
+  facebookLabel: 'Perliux Nails & Lashes',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100083179268902&sk=photos',
+
+  quickGenericOptions: ['Uñas', 'Pestañas', 'Cejas'],
 
   timeSlots: [
     '10:00 AM',
@@ -184,10 +188,12 @@ const state = {
   activeCategory: 'unas',
   galleryFilter: 'all',
   selectedServiceIds: [],
+  selectedQuickTopics: [],
   selectedDate: '',
   selectedTime: '',
   clientName: '',
   icsOccupiedMap: {},
+  availableSlotsByDate: {},
   lightboxIndex: 0,
   filteredGallery: []
 };
@@ -258,6 +264,7 @@ function saveState() {
       STORAGE_KEY,
       JSON.stringify({
         selectedServiceIds: state.selectedServiceIds,
+        selectedQuickTopics: state.selectedQuickTopics,
         selectedDate: state.selectedDate,
         selectedTime: state.selectedTime,
         clientName: state.clientName
@@ -276,6 +283,9 @@ function loadState() {
     if (Array.isArray(parsed.selectedServiceIds)) {
       const validIds = new Set(CONFIG.services.map((s) => s.id));
       state.selectedServiceIds = parsed.selectedServiceIds.filter((id) => validIds.has(id));
+    }
+    if (Array.isArray(parsed.selectedQuickTopics)) {
+      state.selectedQuickTopics = parsed.selectedQuickTopics.filter((t) => CONFIG.quickGenericOptions.includes(t));
     }
     if (typeof parsed.selectedDate === 'string') state.selectedDate = parsed.selectedDate;
     if (typeof parsed.selectedTime === 'string') state.selectedTime = parsed.selectedTime;
@@ -326,6 +336,9 @@ async function syncPublicIcsIfConfigured() {
         const data = await res.json();
         if (data && typeof data.occupiedSlots === 'object') {
           state.icsOccupiedMap = data.occupiedSlots;
+          if (data.availableSlotsByDate && typeof data.availableSlotsByDate === 'object') {
+            state.availableSlotsByDate = data.availableSlotsByDate;
+          }
           if (Array.isArray(data.closedDates)) {
             CONFIG.closedDates = [...new Set([...CONFIG.closedDates, ...data.closedDates])];
             renderQuickDates();
@@ -424,8 +437,25 @@ function renderSelectedServicesInBooking() {
 
   if (selected.length === 0) {
     box.innerHTML = `
-      <div class="empty-selection-msg">
-        Aún no seleccionas servicios. Puedes elegirlos en el <a href="#servicios">menú de servicios</a> o indicarlo en WhatsApp.
+      <div class="quick-generic-wrap">
+        <p class="quick-generic-hint">Elige una opción rápida o selecciona del <a href="#servicios">menú de servicios</a>:</p>
+        <div class="quick-generic-pills">
+          ${CONFIG.quickGenericOptions
+            .map((topic) => {
+              const active = state.selectedQuickTopics.includes(topic);
+              return `
+                <button
+                  type="button"
+                  class="quick-generic-btn ${active ? 'active' : ''}"
+                  data-quick-topic="${topic}"
+                  aria-pressed="${active}"
+                >
+                  ${active ? '\u2713 ' : ''}${topic}
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
       </div>
     `;
     return;
@@ -489,7 +519,10 @@ function renderTimeSlots() {
 
   feedback.classList.add('hidden');
 
-  const daySlots = CONFIG.customDaySlots[state.selectedDate] || CONFIG.timeSlots;
+  const availableOverride = state.availableSlotsByDate[state.selectedDate];
+  const daySlots = Array.isArray(availableOverride) && availableOverride.length > 0
+    ? availableOverride
+    : (CONFIG.customDaySlots[state.selectedDate] || CONFIG.timeSlots);
 
   if (state.selectedTime && (isSlotOccupied(state.selectedDate, state.selectedTime) || !daySlots.includes(state.selectedTime))) {
     state.selectedTime = '';
@@ -523,10 +556,11 @@ function updateBookingPreviewAndCta() {
   const total = selected.reduce((sum, s) => sum + s.price, 0);
   const deposit = Math.round(total * 0.5);
 
+  const quickTopicsText = state.selectedQuickTopics.join(', ');
   const servicesText =
     selected.length > 0
       ? selected.map((s) => `${s.name} (${formatMXN(s.price)})`).join(', ')
-      : 'Por definir / Asesoría en estudio';
+      : (quickTopicsText || 'Por definir / Asesoría en estudio');
   const dateText = formatReadableDate(state.selectedDate);
   const timeText = state.selectedTime || 'Por definir';
   const nameText = state.clientName.trim();
@@ -539,10 +573,15 @@ function updateBookingPreviewAndCta() {
     ${nameText ? `<p><strong>Nombre:</strong> ${nameText}</p>` : ''}
   `;
 
+  const waServices =
+    selected.length > 0
+      ? selected.map((s) => s.name).join(', ')
+      : (quickTopicsText || 'Por definir');
+
   const lines = [
     '\u00A1Hola Perliux Nails Art! Me gustar\u00EDa agendar una cita \u2728',
     nameText ? `\u2022 Nombre: ${nameText}` : null,
-    `\u2022 Servicio(s): ${selected.length > 0 ? selected.map((s) => s.name).join(', ') : 'Por definir'}`,
+    `\u2022 Servicio(s): ${waServices}`,
     selected.length > 0 ? `\u2022 Anticipo (50%): ${formatMXN(deposit)}` : null,
     `\u2022 Fecha deseada: ${dateText}`,
     `\u2022 Horario deseado: ${timeText}`
@@ -620,6 +659,12 @@ function renderEmbedsAndLocation() {
   const igLink = document.getElementById('info-ig-link');
   igLink.textContent = CONFIG.instagramHandle;
   igLink.href = CONFIG.instagramUrl;
+
+  const fbLink = document.getElementById('info-fb-link');
+  if (fbLink) {
+    fbLink.textContent = CONFIG.facebookLabel;
+    fbLink.href = CONFIG.facebookUrl;
+  }
 
   const generalWa = buildWhatsAppUrl('\u00A1Hola Perliux Nails Art! Me gustar\u00EDa pedir informes sobre sus servicios \u2728');
   document.getElementById('header-wa-btn').href = generalWa;
@@ -768,8 +813,23 @@ function bindEvents() {
     updateBookingPreviewAndCta();
   });
 
-  // Remove service chip in booking
+  // Remove service chip or toggle quick generic topic in booking
   document.getElementById('selected-services-box').addEventListener('click', (e) => {
+    const quickBtn = e.target.closest('[data-quick-topic]');
+    if (quickBtn) {
+      const topic = quickBtn.dataset.quickTopic;
+      const idx = state.selectedQuickTopics.indexOf(topic);
+      if (idx >= 0) {
+        state.selectedQuickTopics.splice(idx, 1);
+      } else {
+        state.selectedQuickTopics.push(topic);
+      }
+      saveState();
+      renderSelectedServicesInBooking();
+      updateBookingPreviewAndCta();
+      return;
+    }
+
     const btn = e.target.closest('[data-remove-service]');
     if (!btn) return;
     const id = btn.dataset.removeService;
