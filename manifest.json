@@ -1,0 +1,23 @@
+{
+  "name": "Perliux Nails Art",
+  "short_name": "Perliux",
+  "description": "Estudio de uñas esculturales, soft gel, pestañas y laminado de cejas. Agenda tu cita por WhatsApp.",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#FAF7F2",
+  "background_color": "#FAF7F2",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

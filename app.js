@@ -696,18 +696,26 @@ function renderPolicies() {
 /* ==========================================================================
    LIGHTBOX DE GALERÍA
    ========================================================================== */
+function setThemeColor(color) {
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute('content', color);
+  });
+}
+
 function openLightbox(index) {
   const modal = document.getElementById('lightbox-modal');
   state.lightboxIndex = index;
   updateLightboxView();
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  setThemeColor('#1A1513');
 }
 
 function closeLightbox() {
   const modal = document.getElementById('lightbox-modal');
   modal.classList.add('hidden');
   document.body.style.overflow = '';
+  setThemeColor('#FAF7F2');
 }
 
 function updateLightboxView() {
