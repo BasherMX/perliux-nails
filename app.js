@@ -418,6 +418,13 @@ function renderServices() {
     .join('');
 
   renderSelectionBar();
+  const galleryMediaQuery = window.matchMedia('(min-width: 640px)');
+  if (galleryMediaQuery.addEventListener) {
+    galleryMediaQuery.addEventListener('change', () => {
+      if (!state.galleryExpanded) renderGallery();
+    });
+  }
+
   observeReveals();
 }
 
@@ -598,7 +605,7 @@ function updateBookingPreviewAndCta() {
 
 function renderGallery() {
   const track = document.getElementById('gallery-track');
-  const INITIAL_COUNT = 5;
+  const INITIAL_COUNT = window.matchMedia('(min-width: 640px)').matches ? 6 : 5;
 
   state.filteredGallery =
     state.galleryFilter === 'all'
@@ -641,6 +648,13 @@ function renderGallery() {
     : '';
 
   track.innerHTML = photoCards + moreCard;
+  const galleryMediaQuery = window.matchMedia('(min-width: 640px)');
+  if (galleryMediaQuery.addEventListener) {
+    galleryMediaQuery.addEventListener('change', () => {
+      if (!state.galleryExpanded) renderGallery();
+    });
+  }
+
   observeReveals();
 }
 
@@ -801,6 +815,13 @@ function observeReveals() {
 }
 
 function initScrollObservers() {
+  const galleryMediaQuery = window.matchMedia('(min-width: 640px)');
+  if (galleryMediaQuery.addEventListener) {
+    galleryMediaQuery.addEventListener('change', () => {
+      if (!state.galleryExpanded) renderGallery();
+    });
+  }
+
   observeReveals();
 
   if ('IntersectionObserver' in window) {
