@@ -300,16 +300,18 @@ button, input {
 .btn-whatsapp {
   width: 100%;
   min-height: 54px;
-  background: linear-gradient(120deg, var(--wa-green-dark) 0%, var(--wa-green) 55%, #34E074 100%);
+  background: linear-gradient(120deg, #2F2623 0%, #4A3832 50%, #6A4E42 100%);
   background-size: 200% 200%;
-  color: #fff;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  color: #FAF7F2;
   font-size: 1rem;
-  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.26);
+  box-shadow: 0 12px 28px rgba(47, 38, 35, 0.24);
 }
 
 .btn-whatsapp:hover {
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px rgba(37, 211, 102, 0.34);
+  box-shadow: 0 16px 32px rgba(47, 38, 35, 0.34);
+  border-color: var(--gold);
 }
 
 .btn-shimmer {
