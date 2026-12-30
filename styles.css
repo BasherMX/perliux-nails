@@ -1425,20 +1425,20 @@ button, input {
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(120deg, #B58C45 0%, var(--gold) 50%, #D8B979 100%);
-  background-size: 200% 200%;
-  color: #fff;
+  background: linear-gradient(135deg, #2F2623 0%, #4A3B36 100%);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  color: #FAF7F2;
   font-weight: 600;
   font-size: 0.9rem;
-  box-shadow: 0 12px 28px rgba(197, 160, 89, 0.36);
+  box-shadow: 0 12px 28px rgba(47, 38, 35, 0.34);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .floating-book-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px rgba(197, 160, 89, 0.44);
+  box-shadow: 0 16px 32px rgba(47, 38, 35, 0.44);
 }
 
 .floating-book-count {

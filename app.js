@@ -422,31 +422,19 @@ function renderServices() {
 }
 
 function renderSelectionBar() {
-  const bar = document.getElementById('selection-summary-bar');
-  const countEl = document.getElementById('selection-count-label');
-  const totalEl = document.getElementById('selection-total-label');
   const floatingBtn = document.getElementById('floating-book-btn');
   const floatingCount = document.getElementById('floating-book-count');
   const selected = getSelectedServices();
 
+  if (!floatingBtn || !floatingCount) return;
+
   if (selected.length === 0) {
-    bar.classList.add('hidden');
-    if (floatingBtn) floatingBtn.classList.add('hidden');
+    floatingBtn.classList.add('hidden');
     return;
   }
 
-  const total = selected.reduce((sum, item) => sum + item.price, 0);
-  countEl.textContent =
-    selected.length === 1
-      ? '1 servicio seleccionado'
-      : `${selected.length} servicios seleccionados`;
-  totalEl.textContent = `Total estimado: ${formatMXN(total)}`;
-  bar.classList.remove('hidden');
-
-  if (floatingBtn && floatingCount) {
-    floatingCount.textContent = String(selected.length);
-    floatingBtn.classList.remove('hidden');
-  }
+  floatingCount.textContent = String(selected.length);
+  floatingBtn.classList.remove('hidden');
 }
 
 function renderSelectedServicesInBooking() {
