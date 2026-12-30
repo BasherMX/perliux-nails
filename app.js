@@ -994,7 +994,16 @@ function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, interva
   section.addEventListener('pointerleave', () => {
     if (!section.contains(document.activeElement)) isPaused = false;
   });
-  section.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+  let touchResumeTimer = null;
+  section.addEventListener('touchstart', () => {
+    isPaused = true;
+    if (touchResumeTimer) clearTimeout(touchResumeTimer);
+  }, { passive: true });
+  section.addEventListener('touchend', () => {
+    touchResumeTimer = setTimeout(() => {
+      if (!section.contains(document.activeElement)) isPaused = false;
+    }, 3000);
+  }, { passive: true });
   section.addEventListener('focusin', () => { isPaused = true; });
   section.addEventListener('focusout', (e) => {
     if (!section.contains(e.relatedTarget)) isPaused = false;

@@ -138,23 +138,21 @@
           </p>
         </div>
 
-        <div class="carousel-controls-row reveal">
-          <!-- Category Tabs -->
-          <div class="tabs-scroll" role="tablist" aria-label="Categorías de servicios">
-            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">Todo</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="unas">Uñas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="pestanas">Pestañas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="cejas">Cejas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="paquetes">Paquetes</button>
-          </div>
-          <div class="carousel-arrows" aria-label="Controles del carrusel de servicios">
-            <button type="button" id="services-prev" class="carousel-arrow" aria-label="Servicio anterior">&#10094;</button>
-            <button type="button" id="services-next" class="carousel-arrow" aria-label="Siguiente servicio">&#10095;</button>
-          </div>
+        <!-- Category Tabs -->
+        <div class="tabs-scroll reveal" role="tablist" aria-label="Categorías de servicios">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">Todo</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="unas">Uñas</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="pestanas">Pestañas</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="cejas">Cejas</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="paquetes">Paquetes</button>
         </div>
 
         <!-- Services Carousel (Rendered by JS) -->
-        <div id="services-grid" class="services-grid carousel-track" aria-live="polite"></div>
+        <div class="carousel-wrapper">
+          <button type="button" id="services-prev" class="carousel-arrow carousel-arrow-prev" aria-label="Servicio anterior">&#10094;</button>
+          <div id="services-grid" class="services-grid carousel-track" aria-live="polite"></div>
+          <button type="button" id="services-next" class="carousel-arrow carousel-arrow-next" aria-label="Siguiente servicio">&#10095;</button>
+        </div>
 
         <!-- Sticky / Inline Selection Bar -->
         <div id="selection-summary-bar" class="selection-bar hidden" aria-live="polite">
@@ -289,19 +287,17 @@
           </p>
         </div>
 
-        <div class="carousel-controls-row reveal">
-          <div class="gallery-filters" role="group" aria-label="Filtrar galería">
-            <button type="button" class="filter-chip active" data-gallery-filter="all">Todo</button>
-            <button type="button" class="filter-chip" data-gallery-filter="unas">Uñas</button>
-            <button type="button" class="filter-chip" data-gallery-filter="mirada">Pestañas y Cejas</button>
-          </div>
-          <div class="carousel-arrows" aria-label="Controles del carrusel de trabajos">
-            <button type="button" id="gallery-prev" class="carousel-arrow" aria-label="Trabajo anterior">&#10094;</button>
-            <button type="button" id="gallery-next" class="carousel-arrow" aria-label="Siguiente trabajo">&#10095;</button>
-          </div>
+        <div class="gallery-filters reveal" role="group" aria-label="Filtrar galería">
+          <button type="button" class="filter-chip active" data-gallery-filter="all">Todo</button>
+          <button type="button" class="filter-chip" data-gallery-filter="unas">Uñas</button>
+          <button type="button" class="filter-chip" data-gallery-filter="mirada">Pestañas y Cejas</button>
         </div>
 
-        <div id="gallery-track" class="gallery-grid carousel-track" aria-live="polite"></div>
+        <div class="carousel-wrapper">
+          <button type="button" id="gallery-prev" class="carousel-arrow carousel-arrow-prev" aria-label="Trabajo anterior">&#10094;</button>
+          <div id="gallery-track" class="gallery-grid carousel-track" aria-live="polite"></div>
+          <button type="button" id="gallery-next" class="carousel-arrow carousel-arrow-next" aria-label="Siguiente trabajo">&#10095;</button>
+        </div>
       </div>
     </section>
 
