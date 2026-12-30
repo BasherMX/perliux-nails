@@ -286,7 +286,7 @@
           <span class="eyebrow">Portafolio Real</span>
           <h2 class="section-title">Trabajos recientes en el estudio</h2>
           <p class="section-desc">
-            Desliza el carrusel o toca cualquier diseño para verlo en detalle. Todas las fotos son trabajos reales de Perliux Nails Art.
+            Toca cualquier diseño para verlo en detalle. Todas las fotos son trabajos reales de Perliux Nails Art.
           </p>
         </div>
 
@@ -296,10 +296,16 @@
           <button type="button" class="filter-chip" data-gallery-filter="mirada">Pestañas y Cejas</button>
         </div>
 
-        <div class="carousel-wrapper">
-          <button type="button" id="gallery-prev" class="carousel-arrow carousel-arrow-prev" aria-label="Trabajo anterior">&#10094;</button>
-          <div id="gallery-track" class="gallery-grid carousel-track" aria-live="polite"></div>
-          <button type="button" id="gallery-next" class="carousel-arrow carousel-arrow-next" aria-label="Siguiente trabajo">&#10095;</button>
+        <div class="gallery-masonry-wrap">
+          <div id="gallery-track" class="gallery-masonry" aria-live="polite"></div>
+          <button
+            type="button"
+            id="gallery-more-btn"
+            class="gallery-more-fab"
+            aria-label="Ver más trabajos"
+            title="Ver más trabajos"
+            aria-expanded="false"
+          >+</button>
         </div>
       </div>
     </section>

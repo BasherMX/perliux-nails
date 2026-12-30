@@ -151,20 +151,20 @@ const CONFIG = {
   ],
 
   gallery: [
+    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado', pos: 'center 60%' },
+    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas', pos: 'center 55%' },
+    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen', pos: 'center center' },
+    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D', pos: 'center 48%' },
     { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', caption: 'Efecto concha perlado con flor 3D rosa', pos: 'center 65%' },
+    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel', pos: 'center center' },
     { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', caption: 'French fucsia con pedrería y flor en relieve', pos: '68% 68%' },
     { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', caption: 'Extensiones clásicas/híbridas de acabado natural', pos: 'center center' },
     { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado', pos: 'center 60%' },
     { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french', pos: '80% 78%' },
-    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen', pos: 'center center' },
-    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D', pos: 'center 48%' },
     { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida', pos: 'center center' },
-    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado', pos: 'center 60%' },
     { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave', pos: 'center center' },
     { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra', pos: 'center 45%' },
     { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida', pos: 'center center' },
-    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas', pos: 'center 55%' },
-    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel', pos: 'center center' },
     { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados', pos: 'center 50%' }
   ],
 
@@ -192,6 +192,7 @@ const STORAGE_KEY = 'perliux_booking_state_v1';
 const state = {
   activeCategory: 'all',
   galleryFilter: 'all',
+  galleryExpanded: false,
   selectedServiceIds: [],
   selectedQuickTopics: [],
   selectedDate: '',
@@ -609,12 +610,19 @@ function updateBookingPreviewAndCta() {
 
 function renderGallery() {
   const track = document.getElementById('gallery-track');
+  const moreBtn = document.getElementById('gallery-more-btn');
+  const INITIAL_COUNT = 6;
+
   state.filteredGallery =
     state.galleryFilter === 'all'
       ? CONFIG.gallery
       : CONFIG.gallery.filter((item) => item.category === state.galleryFilter);
 
-  track.innerHTML = state.filteredGallery
+  const visibleItems = state.galleryExpanded
+    ? state.filteredGallery
+    : state.filteredGallery.slice(0, INITIAL_COUNT);
+
+  track.innerHTML = visibleItems
     .map(
       (item, index) => `
       <button
@@ -630,6 +638,15 @@ function renderGallery() {
     `
     )
     .join('');
+
+  if (moreBtn) {
+    const hasMore = state.filteredGallery.length > INITIAL_COUNT;
+    moreBtn.classList.toggle('hidden', !hasMore);
+    moreBtn.textContent = state.galleryExpanded ? '\u2212' : '+';
+    moreBtn.title = state.galleryExpanded ? 'Ver menos trabajos' : 'Ver más trabajos';
+    moreBtn.setAttribute('aria-label', moreBtn.title);
+    moreBtn.setAttribute('aria-expanded', String(state.galleryExpanded));
+  }
 
   observeReveals();
 }
@@ -907,10 +924,19 @@ function bindEvents() {
     const chip = e.target.closest('[data-gallery-filter]');
     if (!chip) return;
     state.galleryFilter = chip.dataset.galleryFilter;
+    state.galleryExpanded = false;
     document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
     renderGallery();
-    document.getElementById('gallery-track').scrollTo({ left: 0, behavior: 'smooth' });
   });
+
+  // Gallery "+" toggle
+  const moreBtn = document.getElementById('gallery-more-btn');
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+      state.galleryExpanded = !state.galleryExpanded;
+      renderGallery();
+    });
+  }
 
   // Gallery lightbox open
   document.getElementById('gallery-track').addEventListener('click', (e) => {
@@ -1049,7 +1075,6 @@ function init() {
   renderPolicies();
   bindEvents();
   setupCarouselAutoplay('#servicios', 'services-grid', 'services-prev', 'services-next', 50000);
-  setupCarouselAutoplay('#galeria', 'gallery-track', 'gallery-prev', 'gallery-next', 50000);
   initScrollObservers();
   syncPublicIcsIfConfigured();
 }

@@ -775,33 +775,63 @@ button, input {
   border-color: var(--gold);
 }
 
-.gallery-grid {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
+.gallery-masonry-wrap {
+  position: relative;
 }
 
-.gallery-grid::-webkit-scrollbar {
-  display: none;
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 135px;
+  grid-auto-flow: dense;
+  gap: 10px;
 }
 
 .gallery-item {
-  flex: 0 0 70%;
-  scroll-snap-align: start;
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-soft);
   background: var(--bg-nude);
-  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: 100%;
   cursor: pointer;
   padding: 0;
+}
+
+.gallery-item:nth-child(3n + 1) {
+  grid-row: span 2;
+}
+
+.gallery-more-fab {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gold-dark);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(47, 38, 35, 0.16);
+  transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.gallery-more-fab:hover,
+.gallery-more-fab:focus-visible {
+  background: var(--gold);
+  color: #fff;
+  transform: scale(1.06);
 }
 
 .gallery-item img {
@@ -1628,8 +1658,10 @@ button, input {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .gallery-item {
-    flex: 0 0 calc(33.333% - 10px);
+  .gallery-masonry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 170px;
+    gap: 14px;
   }
 
   .map-card-footer {
@@ -1734,14 +1766,10 @@ button, input {
     flex: 0 0 calc(33.333% - 12px);
   }
 
-  .gallery-grid {
-    display: flex;
-    overflow-x: auto;
+  .gallery-masonry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 190px;
     gap: 16px;
-  }
-
-  .gallery-item {
-    flex: 0 0 calc(25% - 12px);
   }
 
   .booking-layout {
