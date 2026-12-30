@@ -9,9 +9,9 @@ const CONFIG = {
 
   // Pega aquí el atributo src del <iframe> de tu Google Calendar público.
   // mode=WEEK muestra por defecto la vista semanal; puedes cambiarlo a AGENDA o MONTH si prefieres.
-  // Cambia a false si prefieres ocultar el cuadro de Google Calendar cuando ya uses googleCalendarJsonUrl.
+  // mode=AGENDA es ideal para lectura en móvil; puedes cambiarlo a mode=WEEK si prefieres vista semanal.
   showCalendarEmbed: false,
-  googleCalendarEmbedUrl: 'https://calendar.google.com/calendar/embed?src=dd6dd1c588c6312aaffb2f17ce10fd1e9a1513abb7cd546b539a7b561242d12d%40group.calendar.google.com&ctz=America%2FMexico_City&mode=WEEK&showTitle=0&showPrint=0&showCalendars=0',
+  googleCalendarEmbedUrl: 'https://calendar.google.com/calendar/embed?src=dd6dd1c588c6312aaffb2f17ce10fd1e9a1513abb7cd546b539a7b561242d12d%40group.calendar.google.com&ctz=America%2FMexico_City&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0',
 
   // Opcional: enlace público .ics o JSON (Google Apps Script) para sincronizar horarios ocupados automáticamente.
   googleCalendarIcsUrl: 'https://calendar.google.com/calendar/ical/dd6dd1c588c6312aaffb2f17ce10fd1e9a1513abb7cd546b539a7b561242d12d%40group.calendar.google.com/public/basic.ics',
@@ -65,11 +65,11 @@ const CONFIG = {
     {
       id: 'unas-perliux-chrome',
       category: 'unas',
-      name: 'Set Perliux Chrome & Perlas',
-      description: 'Base nude/blush con aplicación de perlas, glitter fino y detalles en oro.',
+      name: 'Set Perliux Stars & Chrome',
+      description: 'Base nude/blush con french delicado, destellos y estrellas en oro.',
       duration: '2 h',
       price: 550,
-      image: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg'
+      image: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg'
     },
     {
       id: 'unas-aurora',
@@ -146,21 +146,21 @@ const CONFIG = {
   ],
 
   gallery: [
-    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados' },
-    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado' },
-    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas' },
-    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen' },
-    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french' },
-    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave' },
-    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D' },
-    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida' },
-    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra' },
-    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida' },
     { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', caption: 'Efecto concha perlado con flor 3D rosa' },
-    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel' },
     { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', caption: 'French fucsia con pedrería y flor en relieve' },
     { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', caption: 'Extensiones clásicas/híbridas de acabado natural' },
-    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado' }
+    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado' },
+    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french' },
+    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen' },
+    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D' },
+    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida' },
+    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado' },
+    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave' },
+    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra' },
+    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida' },
+    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas' },
+    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel' },
+    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados' }
   ],
 
   policies: [
