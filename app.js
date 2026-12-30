@@ -559,6 +559,11 @@ function updateBookingPreviewAndCta() {
   const cta = document.getElementById('booking-wa-cta');
   const selected = getSelectedServices();
 
+  const hasService = selected.length > 0 || state.selectedQuickTopics.length > 0;
+  const nameText = state.clientName.trim();
+  const hasName = nameText.length > 0;
+  const isReady = hasService && hasName;
+
   const total = selected.reduce((sum, s) => sum + s.price, 0);
   const deposit = Math.round(total * 0.5);
 
@@ -569,7 +574,6 @@ function updateBookingPreviewAndCta() {
       : (quickTopicsText || 'Por seleccionar');
   const dateText = formatReadableDate(state.selectedDate);
   const timeText = state.selectedTime || 'Por definir';
-  const nameText = state.clientName.trim();
 
   preview.innerHTML = `
     <p><strong>Servicios:</strong> ${servicesText}</p>
@@ -579,14 +583,32 @@ function updateBookingPreviewAndCta() {
     ${nameText ? `<p><strong>Nombre:</strong> ${nameText}</p>` : ''}
   `;
 
+  if (!isReady) {
+    let tooltipMsg = 'Ingresa tu nombre y selecciona al menos un servicio';
+    if (!hasService && hasName) tooltipMsg = 'Selecciona al menos un servicio para continuar';
+    if (hasService && !hasName) tooltipMsg = 'Ingresa tu nombre para continuar';
+
+    cta.classList.add('is-disabled');
+    cta.setAttribute('aria-disabled', 'true');
+    cta.setAttribute('data-tooltip', tooltipMsg);
+    cta.setAttribute('title', tooltipMsg);
+    cta.setAttribute('href', '#citas');
+    return;
+  }
+
+  cta.classList.remove('is-disabled', 'show-tooltip');
+  cta.setAttribute('aria-disabled', 'false');
+  cta.removeAttribute('data-tooltip');
+  cta.removeAttribute('title');
+
   const waServices =
     selected.length > 0
       ? selected.map((s) => s.name).join(', ')
-      : (quickTopicsText || 'Por definir');
+      : (quickTopicsText || 'Por seleccionar');
 
   const lines = [
     '\u00A1Hola Perliux Nails Art! Me gustar\u00EDa agendar una cita \u2728',
-    nameText ? `\u2022 Nombre: ${nameText}` : null,
+    `\u2022 Nombre: ${nameText}`,
     `\u2022 Servicio(s): ${waServices}`,
     selected.length > 0 ? `\u2022 Anticipo (50%): ${formatMXN(deposit)}` : null,
     `\u2022 Fecha deseada: ${dateText}`,
@@ -932,6 +954,18 @@ function bindEvents() {
     state.clientName = e.target.value;
     saveState();
     updateBookingPreviewAndCta();
+  });
+
+  // Guard WhatsApp CTA when name or service is missing
+  document.getElementById('booking-wa-cta').addEventListener('click', (e) => {
+    const cta = e.currentTarget;
+    if (!cta.classList.contains('is-disabled')) return;
+    e.preventDefault();
+    cta.classList.add('show-tooltip');
+    setTimeout(() => cta.classList.remove('show-tooltip'), 2400);
+    if (!state.clientName.trim()) {
+      nameInput.focus();
+    }
   });
 
   // Gallery filters

@@ -308,10 +308,41 @@ button, input {
   box-shadow: 0 12px 28px rgba(47, 38, 35, 0.24);
 }
 
-.btn-whatsapp:hover {
+.btn-whatsapp:hover:not(.is-disabled) {
   transform: translateY(-1px);
   box-shadow: 0 16px 32px rgba(47, 38, 35, 0.34);
   border-color: var(--gold);
+}
+
+.btn-whatsapp.is-disabled {
+  position: relative;
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  animation: none;
+}
+
+.btn-whatsapp.is-disabled[data-tooltip]:hover::after,
+.btn-whatsapp.is-disabled[data-tooltip]:focus-visible::after,
+.btn-whatsapp.is-disabled.show-tooltip[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 280px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg-cream);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(47, 38, 35, 0.28);
+  z-index: 20;
+  pointer-events: none;
 }
 
 .btn-shimmer {
