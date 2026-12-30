@@ -10,7 +10,7 @@ const CONFIG = {
   // Pega aquí el atributo src del <iframe> de tu Google Calendar público.
   // mode=WEEK muestra por defecto la vista semanal; puedes cambiarlo a AGENDA o MONTH si prefieres.
   // mode=AGENDA es ideal para lectura en móvil; puedes cambiarlo a mode=WEEK si prefieres vista semanal.
-  showCalendarEmbed: true,
+  showCalendarEmbed: false,
   googleCalendarEmbedUrl: 'https://calendar.google.com/calendar/embed?src=dd6dd1c588c6312aaffb2f17ce10fd1e9a1513abb7cd546b539a7b561242d12d%40group.calendar.google.com&ctz=America%2FMexico_City&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0',
 
   // Opcional: enlace público .ics o JSON (Google Apps Script) para sincronizar horarios ocupados automáticamente.
