@@ -533,10 +533,17 @@ button, input {
   right: 6px;
 }
 
-.carousel-arrow:hover,
-.carousel-arrow:focus-visible {
+.carousel-arrow:hover:not(:disabled),
+.carousel-arrow:focus-visible:not(:disabled) {
   background: var(--gold);
   color: #fff;
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  border-color: var(--border-soft);
+  box-shadow: none;
 }
 
 .services-grid {

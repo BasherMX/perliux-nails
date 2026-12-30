@@ -60,7 +60,8 @@ const CONFIG = {
       description: 'Extensión ligera y natural con diseño personalizado, moños o relieves 3D.',
       duration: '1 h 45 min',
       price: 480,
-      image: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg'
+      image: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg',
+      pos: 'center 60%'
     },
     {
       id: 'unas-perliux-chrome',
@@ -69,7 +70,8 @@ const CONFIG = {
       description: 'Base nude/blush con french delicado, destellos y estrellas en oro.',
       duration: '2 h',
       price: 550,
-      image: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg'
+      image: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg',
+      pos: 'center 55%'
     },
     {
       id: 'unas-aurora',
@@ -78,7 +80,8 @@ const CONFIG = {
       description: 'Acabado espejo tornasol de alto brillo sobre estructura almendra o stiletto.',
       duration: '1 h 30 min',
       price: 430,
-      image: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg'
+      image: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg',
+      pos: 'center 45%'
     },
     {
       id: 'unas-escultural-floral',
@@ -87,7 +90,8 @@ const CONFIG = {
       description: 'Punta cuadrada o coffin con encapsulado, french y flores en relieve cristal.',
       duration: '2 h 15 min',
       price: 580,
-      image: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg'
+      image: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg',
+      pos: 'center 48%'
     },
     {
       id: 'pestanas-hibrido',
@@ -132,7 +136,8 @@ const CONFIG = {
       description: 'Set de uñas Soft Gel o Acrílico nivel 2 + extensión de pestañas híbridas.',
       duration: '3 h 30 min',
       price: 920,
-      image: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg'
+      image: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg',
+      pos: '80% 78%'
     },
     {
       id: 'paquete-full-glam',
@@ -146,21 +151,21 @@ const CONFIG = {
   ],
 
   gallery: [
-    { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', caption: 'Efecto concha perlado con flor 3D rosa' },
-    { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', caption: 'French fucsia con pedrería y flor en relieve' },
-    { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', caption: 'Extensiones clásicas/híbridas de acabado natural' },
-    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado' },
-    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french' },
-    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen' },
-    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D' },
-    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida' },
-    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado' },
-    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave' },
-    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra' },
-    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida' },
-    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas' },
-    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel' },
-    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados' }
+    { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', caption: 'Efecto concha perlado con flor 3D rosa', pos: 'center 65%' },
+    { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', caption: 'French fucsia con pedrería y flor en relieve', pos: '68% 68%' },
+    { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', caption: 'Extensiones clásicas/híbridas de acabado natural', pos: 'center center' },
+    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado', pos: 'center 60%' },
+    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french', pos: '80% 78%' },
+    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen', pos: 'center center' },
+    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D', pos: 'center 48%' },
+    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida', pos: 'center center' },
+    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado', pos: 'center 60%' },
+    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave', pos: 'center center' },
+    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra', pos: 'center 45%' },
+    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida', pos: 'center center' },
+    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas', pos: 'center 55%' },
+    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel', pos: 'center center' },
+    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados', pos: 'center 50%' }
   ],
 
   policies: [
@@ -384,6 +389,7 @@ function renderServices() {
               src="${service.image}"
               alt="${service.name} en Perliux Nails Art"
               class="service-img"
+              style="object-position: ${service.pos || 'center center'}"
               loading="lazy"
             >
             <span class="service-duration-pill">${service.duration}</span>
@@ -610,7 +616,7 @@ function renderGallery() {
         data-gallery-index="${index}"
         aria-label="Ver en grande: ${item.caption}"
       >
-        <img src="${item.src}" alt="${item.caption}" loading="lazy">
+        <img src="${item.src}" alt="${item.caption}" style="object-position: ${item.pos || 'center center'}" loading="lazy">
         <span class="gallery-caption-badge">${item.caption}</span>
       </button>
     `
@@ -944,6 +950,13 @@ function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, interva
   let isPaused = false;
   let timerId = null;
 
+  function updateArrowStates() {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const canScroll = maxScroll > 6;
+    if (prevBtn) prevBtn.disabled = !canScroll || track.scrollLeft <= 4;
+    if (nextBtn) nextBtn.disabled = !canScroll || track.scrollLeft >= maxScroll - 4;
+  }
+
   function getStepWidth() {
     const firstCard = track.firstElementChild;
     if (!firstCard) return 280;
@@ -1009,6 +1022,12 @@ function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, interva
     if (!section.contains(e.relatedTarget)) isPaused = false;
   });
 
+  track.addEventListener('scroll', updateArrowStates, { passive: true });
+  window.addEventListener('resize', updateArrowStates, { passive: true });
+  if ('MutationObserver' in window) {
+    new MutationObserver(() => requestAnimationFrame(updateArrowStates)).observe(track, { childList: true });
+  }
+  requestAnimationFrame(updateArrowStates);
   restartTimer();
 }
 
