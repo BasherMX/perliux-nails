@@ -982,7 +982,7 @@ function bindEvents() {
   });
 }
 
-function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, intervalMs = 50000) {
+function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, intervalMs = 20000) {
   const section = document.querySelector(sectionSelector);
   const track = document.getElementById(trackId);
   const prevBtn = document.getElementById(prevId);
@@ -1089,7 +1089,7 @@ function init() {
   renderTimeSlots();
   renderPolicies();
   bindEvents();
-  setupCarouselAutoplay('#servicios', 'services-grid', 'services-prev', 'services-next', 50000);
+  setupCarouselAutoplay('#servicios', 'services-grid', 'services-prev', 'services-next', 20000);
   initScrollObservers();
   syncPublicIcsIfConfigured();
 }

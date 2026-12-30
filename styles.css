@@ -1108,25 +1108,19 @@ button, input {
 }
 
 .quick-dates-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  overflow-x: auto;
+  width: 100%;
   max-width: 100%;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.quick-dates-row::-webkit-scrollbar {
-  display: none;
+  margin-bottom: 14px;
 }
 
 .quick-date-pill {
-  flex: 0 0 auto;
-  min-width: 72px;
-  min-height: 62px;
-  padding: 8px 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 8px 4px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-soft);
   background: var(--bg-cream);
@@ -1163,15 +1157,22 @@ button, input {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font-size: 0.85rem;
   color: var(--ink-muted);
 }
 
 .date-input,
 .text-input {
+  display: block;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
   min-height: 46px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
