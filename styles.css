@@ -147,14 +147,15 @@ button, input {
 }
 
 .header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  min-height: 60px;
-  gap: 10px;
+  min-height: 62px;
+  gap: 8px;
 }
 
 .header-menu-icon {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -167,31 +168,28 @@ button, input {
 }
 
 .brand-logo {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
 }
 
 .logo-svg {
-  height: 32px;
+  height: 44px;
   width: auto;
 }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .btn-header-book {
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-height: 36px;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: var(--radius-pill);
   background: linear-gradient(120deg, #B58C45 0%, var(--gold) 50%, #D8B979 100%);
   color: #fff;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 6px 16px rgba(197, 160, 89, 0.25);
@@ -1676,17 +1674,27 @@ button, input {
     padding-bottom: 0;
   }
 
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+
   .header-menu-icon {
     display: none;
   }
 
-  .btn-header-wa {
-    width: auto;
-    padding: 8px 16px;
+  .brand-logo {
+    justify-self: auto;
   }
 
-  .wa-label-desktop {
-    display: inline;
+  .logo-svg {
+    height: 48px;
+  }
+
+  .btn-header-book {
+    min-height: 42px;
+    padding: 8px 18px;
+    font-size: 0.86rem;
   }
 
   .section {
@@ -1704,16 +1712,6 @@ button, input {
   .floating-book-cta {
     bottom: 26px;
     right: 26px;
-  }
-
-  .logo-svg {
-    height: 38px;
-  }
-
-  .btn-header-book {
-    min-height: 40px;
-    padding: 8px 16px;
-    font-size: 0.85rem;
   }
 
   .hero {

@@ -701,7 +701,8 @@ function renderEmbedsAndLocation() {
   }
 
   const generalWa = buildWhatsAppUrl('\u00A1Hola Perliux Nails Art! Me gustar\u00EDa pedir informes sobre sus servicios \u2728');
-  document.getElementById('header-wa-btn').href = generalWa;
+  const headerWa = document.getElementById('header-wa-btn');
+  if (headerWa) headerWa.href = generalWa;
   const infoWa = document.getElementById('info-wa-link');
   infoWa.textContent = CONFIG.whatsappDisplay;
   infoWa.href = generalWa;
