@@ -418,13 +418,6 @@ function renderServices() {
     .join('');
 
   renderSelectionBar();
-  const galleryMediaQuery = window.matchMedia('(min-width: 640px)');
-  if (galleryMediaQuery.addEventListener) {
-    galleryMediaQuery.addEventListener('change', () => {
-      if (!state.galleryExpanded) renderGallery();
-    });
-  }
-
   observeReveals();
 }
 
@@ -648,13 +641,6 @@ function renderGallery() {
     : '';
 
   track.innerHTML = photoCards + moreCard;
-  const galleryMediaQuery = window.matchMedia('(min-width: 640px)');
-  if (galleryMediaQuery.addEventListener) {
-    galleryMediaQuery.addEventListener('change', () => {
-      if (!state.galleryExpanded) renderGallery();
-    });
-  }
-
   observeReveals();
 }
 
@@ -1085,6 +1071,12 @@ function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, interva
   }
   requestAnimationFrame(updateArrowStates);
   restartTimer();
+  const galleryMediaQuery = window.matchMedia('(min-width: 640px)');
+  if (galleryMediaQuery.addEventListener) {
+    galleryMediaQuery.addEventListener('change', () => {
+      if (!state.galleryExpanded) renderGallery();
+    });
+  }
 }
 
 function init() {
