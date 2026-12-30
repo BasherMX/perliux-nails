@@ -151,21 +151,21 @@ const CONFIG = {
   ],
 
   gallery: [
-    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', caption: 'Rosa pastel con moños 3D y french delicado', pos: 'center 60%' },
-    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', caption: 'French negro con destellos y estrellas doradas', pos: 'center 55%' },
-    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', caption: 'Laminado de cejas y pestañas con volumen', pos: 'center center' },
-    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', caption: 'Azul cielo con flores cristal 3D', pos: 'center 48%' },
-    { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', caption: 'Efecto concha perlado con flor 3D rosa', pos: 'center 65%' },
-    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', caption: 'Pestañas wispy con toque rosa pastel', pos: 'center center' },
-    { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', caption: 'French fucsia con pedrería y flor en relieve', pos: '68% 68%' },
-    { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', caption: 'Extensiones clásicas/híbridas de acabado natural', pos: 'center center' },
-    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', caption: 'Diseño temático de temporada con glitter dorado', pos: 'center 60%' },
-    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', caption: 'Relieve dorado orgánico y micro french', pos: '80% 78%' },
-    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', caption: 'Mega volumen curvatura D definida', pos: 'center center' },
-    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', caption: 'Extensiones de pestañas efecto híbrido suave', pos: 'center center' },
-    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', caption: 'Efecto aurora holográfico en punta almendra', pos: 'center 45%' },
-    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', caption: 'Diseño wispy glam y ceja definida', pos: 'center center' },
-    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', caption: 'Almendra nude con perlas y detalles dorados', pos: 'center 50%' }
+    { src: 'imagenesReferencia/481894406_623497460432891_6696409939188470251_n.jpg', category: 'unas', categoryLabel: 'Soft Gel & 3D', title: 'Rosa Pastel con Moños 3D', description: 'Base rosa suave con french blanco delicado, efecto mármol sutil y moños 3D hechos a mano.', duration: '1 h 45 min', price: 480, pos: 'center 60%' },
+    { src: 'imagenesReferencia/558265487_781885277927441_2989393235578290810_n.jpg', category: 'unas', categoryLabel: 'Uñas Acrílicas', title: 'French Negro & Estrellas Doradas', description: 'Uñas almendra en tono blush con micro french negro, relieve dorado y destellos celestiales.', duration: '2 h', price: 550, pos: 'center 55%' },
+    { src: 'imagenesReferencia/475848240_600975339351770_3640005472567269703_n.jpg', category: 'mirada', categoryLabel: 'Cejas y Pestañas', title: 'Laminado de Cejas + Volumen', description: 'Cejas peinadas y definidas con efecto natural combinadas con extensiones de pestañas tupidas.', duration: '2 h 30 min', price: 790, pos: 'center center' },
+    { src: 'imagenesReferencia/500749476_683388647777105_7176814815835145131_n.jpg', category: 'unas', categoryLabel: 'Uñas Acrílicas', title: 'Azul Cielo & Flores Cristal 3D', description: 'Punta cuadrada en azul pastel con relieve orgánico y flores transparentes con centro dorado.', duration: '2 h 15 min', price: 580, pos: 'center 48%' },
+    { src: 'imagenesReferencia/501790838_683389214443715_6168767669440454931_n.jpg', category: 'unas', categoryLabel: 'Soft Gel & 3D', title: 'Efecto Concha Perlado & Flor Rosa', description: 'Acabado perlado con textura concha marina, perla central y flor 3D en tono rosa.', duration: '2 h', price: 520, pos: 'center 65%' },
+    { src: 'imagenesReferencia/481908116_620084710774166_7321474152837932153_n.jpg', category: 'mirada', categoryLabel: 'Pestañas', title: 'Diseño Wispy & Color Pop', description: 'Extensiones texturizadas con picos estilizados y un toque sutil en rosa pastel en comisura.', duration: '2 h', price: 600, pos: 'center center' },
+    { src: 'imagenesReferencia/518418128_725901670192469_679060534421623350_n.jpg', category: 'unas', categoryLabel: 'Uñas Acrílicas', title: 'French Fucsia & Pedrería', description: 'Diseño vibrante con punta fucsia, cristales aplicados y flor 3D con centro dorado.', duration: '2 h 15 min', price: 590, pos: '68% 68%' },
+    { src: 'imagenesReferencia/480879421_612538934862077_1160197417250916315_n.jpg', category: 'mirada', categoryLabel: 'Pestañas', title: 'Híbrido Natural Definido', description: 'Aporte ligero de densidad y longitud ideal para resaltar la mirada en el día a día.', duration: '1 h 45 min', price: 520, pos: 'center center' },
+    { src: 'imagenesReferencia/481946076_623747267074577_7142157599734452385_n.jpg', category: 'unas', categoryLabel: 'Uñas Acrílicas', title: 'Diseño Temático Rojo & Glitter', description: 'Punta cuadrada con diseño artístico de temporada, french rojo y destellos en oro.', duration: '2 h', price: 540, pos: 'center 60%' },
+    { src: 'imagenesReferencia/482065425_623746333741337_8854382817606282994_n.jpg', category: 'unas', categoryLabel: 'Soft Gel & Chrome', title: 'Relieve Dorado & Micro French', description: 'Diseño editorial con relieve metálico dorado y micro french negro con estrella.', duration: '2 h', price: 560, pos: '80% 78%' },
+    { src: 'imagenesReferencia/558142134_781885877927381_1099242896333987338_n.jpg', category: 'mirada', categoryLabel: 'Pestañas', title: 'Mega Volumen Curvatura D', description: 'Abanicos tupidos de curvatura profunda para una mirada intensa y glamurosa.', duration: '2 h 15 min', price: 680, pos: 'center center' },
+    { src: 'imagenesReferencia/480493381_611632998286004_3595701856803924713_n.jpg', category: 'mirada', categoryLabel: 'Pestañas', title: 'Volumen Hawaiano / Híbrido', description: 'Efecto plumoso y definido que combina suavidad con volumen equilibrado.', duration: '1 h 45 min', price: 520, pos: 'center center' },
+    { src: 'imagenesReferencia/473725723_589922790457025_654307282964525313_n.jpg', category: 'unas', categoryLabel: 'Gelish / Efecto', title: 'Efecto Aurora Holográfico', description: 'Acabado espejo tornasol de alto brillo sobre estructura almendra.', duration: '1 h 30 min', price: 430, pos: 'center 45%' },
+    { src: 'imagenesReferencia/480566067_611632984952672_3176735893925116333_n.jpg', category: 'mirada', categoryLabel: 'Pestañas', title: 'Efecto Wispy Glam', description: 'Picos estilizados de efecto abierto para alargar y definir la mirada.', duration: '2 h', price: 600, pos: 'center center' },
+    { src: 'imagenesReferencia/556811911_781885134594122_6998921601308091213_n.jpg', category: 'unas', categoryLabel: 'Uñas Perliux', title: 'Set Perliux Perlas & Oro', description: 'Almendra nude/blush con perlas delicadas, glitter fino y detalles en oro.', duration: '2 h', price: 550, pos: 'center 50%' }
   ],
 
   policies: [
@@ -598,7 +598,6 @@ function updateBookingPreviewAndCta() {
 
 function renderGallery() {
   const track = document.getElementById('gallery-track');
-  const moreBtn = document.getElementById('gallery-more-btn');
   const INITIAL_COUNT = 6;
 
   state.filteredGallery =
@@ -606,11 +605,12 @@ function renderGallery() {
       ? CONFIG.gallery
       : CONFIG.gallery.filter((item) => item.category === state.galleryFilter);
 
-  const visibleItems = state.galleryExpanded
-    ? state.filteredGallery
-    : state.filteredGallery.slice(0, INITIAL_COUNT);
+  const hasHidden = !state.galleryExpanded && state.filteredGallery.length > INITIAL_COUNT;
+  const visibleItems = hasHidden
+    ? state.filteredGallery.slice(0, INITIAL_COUNT)
+    : state.filteredGallery;
 
-  track.innerHTML = visibleItems
+  const photoCards = visibleItems
     .map(
       (item, index) => `
       <button
@@ -618,24 +618,29 @@ function renderGallery() {
         class="gallery-item reveal"
         style="--reveal-delay: ${(index % 4) * 70}ms"
         data-gallery-index="${index}"
-        aria-label="Ver en grande: ${item.caption}"
+        aria-label="Ver detalle: ${item.title}"
       >
-        <img src="${item.src}" alt="${item.caption}" style="object-position: ${item.pos || 'center center'}" loading="lazy">
-        <span class="gallery-caption-badge">${item.caption}</span>
+        <img src="${item.src}" alt="${item.title}" style="object-position: ${item.pos || 'center center'}" loading="lazy">
       </button>
     `
     )
     .join('');
 
-  if (moreBtn) {
-    const hasMore = state.filteredGallery.length > INITIAL_COUNT;
-    moreBtn.classList.toggle('hidden', !hasMore);
-    moreBtn.textContent = state.galleryExpanded ? '\u2212' : '+';
-    moreBtn.title = state.galleryExpanded ? 'Ver menos trabajos' : 'Ver más trabajos';
-    moreBtn.setAttribute('aria-label', moreBtn.title);
-    moreBtn.setAttribute('aria-expanded', String(state.galleryExpanded));
-  }
+  const moreCard = hasHidden
+    ? `
+      <button
+        type="button"
+        id="gallery-more-card"
+        class="gallery-more-card reveal"
+        aria-label="Ver más diseños"
+      >
+        <span class="gallery-more-plus" aria-hidden="true">+</span>
+        <span class="gallery-more-label">Ver más diseños</span>
+      </button>
+    `
+    : '';
 
+  track.innerHTML = photoCards + moreCard;
   observeReveals();
 }
 
@@ -745,10 +750,20 @@ function updateLightboxView() {
   if (!items.length) return;
   const item = items[state.lightboxIndex];
   const img = document.getElementById('lightbox-img');
-  const caption = document.getElementById('lightbox-caption');
   img.src = item.src;
-  img.alt = item.caption;
-  caption.textContent = item.caption;
+  img.alt = item.title;
+  img.style.objectPosition = item.pos || 'center center';
+
+  document.getElementById('lightbox-category').textContent = item.categoryLabel;
+  document.getElementById('lightbox-title').textContent = item.title;
+  document.getElementById('lightbox-desc').textContent = item.description;
+  document.getElementById('lightbox-meta').innerHTML = `
+    <span>Duración: ${item.duration}</span>
+    <span>Precio est.: ${formatMXN(item.price)}</span>
+  `;
+
+  const waMsg = `\u00A1Hola Perliux Nails Art! Me encant\u00F3 el dise\u00F1o "${item.title}" (${item.categoryLabel}) y me gustar\u00EDa agendar una cita \u2728`;
+  document.getElementById('lightbox-wa-cta').href = buildWhatsAppUrl(waMsg);
 }
 
 function stepLightbox(delta) {
@@ -918,17 +933,15 @@ function bindEvents() {
     renderGallery();
   });
 
-  // Gallery "+" toggle
-  const moreBtn = document.getElementById('gallery-more-btn');
-  if (moreBtn) {
-    moreBtn.addEventListener('click', () => {
-      state.galleryExpanded = !state.galleryExpanded;
-      renderGallery();
-    });
-  }
-
-  // Gallery lightbox open
+  // Gallery item or inline "+" card click
   document.getElementById('gallery-track').addEventListener('click', (e) => {
+    const moreCard = e.target.closest('#gallery-more-card');
+    if (moreCard) {
+      state.galleryExpanded = true;
+      renderGallery();
+      return;
+    }
+
     const item = e.target.closest('[data-gallery-index]');
     if (!item) return;
     openLightbox(Number(item.dataset.galleryIndex));
