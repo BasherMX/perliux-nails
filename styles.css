@@ -361,39 +361,39 @@ button, input {
   width: 100%;
 }
 
-.hero-top-pill {
+.hero-bento {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  height: 245px;
+}
+
+.bento-card {
   position: relative;
-  z-index: 2;
-  margin-bottom: -14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+  overflow: hidden;
   border: 1px solid var(--border-soft);
+  background: var(--bg-nude);
   box-shadow: var(--shadow-card);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink);
 }
 
-.hero-arch-frame {
-  width: 100%;
-  max-width: 215px;
-  padding: 7px;
-  border-radius: 999px 999px 22px 22px;
-  border: 1.5px solid var(--gold);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(238, 223, 212, 0.52));
-  box-shadow: var(--shadow-soft);
+.bento-main {
+  grid-row: 1 / 3;
 }
 
-.hero-img {
+.bento-card img {
   width: 100%;
-  aspect-ratio: 4 / 4.25;
+  height: 100%;
   object-fit: cover;
-  border-radius: 999px 999px 16px 16px;
   filter: brightness(1.02) contrast(1.03);
+  transition: transform 0.5s ease;
+}
+
+.bento-card:hover img {
+  transform: scale(1.05);
 }
 
 .hero-content {
@@ -1817,8 +1817,10 @@ button, input {
     order: 2;
   }
 
-  .hero-arch-frame {
-    max-width: 340px;
+  .hero-bento {
+    max-width: 480px;
+    height: 390px;
+    gap: 14px;
   }
 
   .hero-actions,
@@ -1888,9 +1890,9 @@ button, input {
     max-width: 46ch;
   }
 
-  .hero-arch-frame {
-    max-width: 400px;
-    box-shadow: 0 24px 56px rgba(197, 160, 89, 0.22), var(--shadow-soft);
+  .hero-bento {
+    max-width: 530px;
+    height: 440px;
   }
 }
 
