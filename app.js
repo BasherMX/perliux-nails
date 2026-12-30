@@ -424,10 +424,13 @@ function renderSelectionBar() {
   const bar = document.getElementById('selection-summary-bar');
   const countEl = document.getElementById('selection-count-label');
   const totalEl = document.getElementById('selection-total-label');
+  const floatingBtn = document.getElementById('floating-book-btn');
+  const floatingCount = document.getElementById('floating-book-count');
   const selected = getSelectedServices();
 
   if (selected.length === 0) {
     bar.classList.add('hidden');
+    if (floatingBtn) floatingBtn.classList.add('hidden');
     return;
   }
 
@@ -438,6 +441,11 @@ function renderSelectionBar() {
       : `${selected.length} servicios seleccionados`;
   totalEl.textContent = `Total estimado: ${formatMXN(total)}`;
   bar.classList.remove('hidden');
+
+  if (floatingBtn && floatingCount) {
+    floatingCount.textContent = String(selected.length);
+    floatingBtn.classList.remove('hidden');
+  }
 }
 
 function renderSelectedServicesInBooking() {
@@ -677,7 +685,6 @@ function renderEmbedsAndLocation() {
 
   const generalWa = buildWhatsAppUrl('\u00A1Hola Perliux Nails Art! Me gustar\u00EDa pedir informes sobre sus servicios \u2728');
   document.getElementById('header-wa-btn').href = generalWa;
-  document.getElementById('floating-wa-btn').href = generalWa;
   const infoWa = document.getElementById('info-wa-link');
   infoWa.textContent = CONFIG.whatsappDisplay;
   infoWa.href = generalWa;

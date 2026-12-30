@@ -172,8 +172,35 @@ button, input {
 }
 
 .logo-svg {
-  height: 36px;
+  height: 32px;
   width: auto;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-header-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(120deg, #B58C45 0%, var(--gold) 50%, #D8B979 100%);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(197, 160, 89, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-header-book:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(197, 160, 89, 0.34);
 }
 
 .desktop-nav {
@@ -1360,26 +1387,43 @@ button, input {
   text-decoration: underline;
 }
 
-/* Floating WhatsApp */
-.floating-wa {
+/* Floating Book CTA */
+.floating-book-cta {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: calc(82px + env(safe-area-inset-bottom));
   z-index: 95;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--wa-green);
-  color: #fff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.34);
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(120deg, #B58C45 0%, var(--gold) 50%, #D8B979 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 12px 28px rgba(197, 160, 89, 0.36);
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.floating-wa:hover {
-  transform: scale(1.06);
+.floating-book-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(197, 160, 89, 0.44);
+}
+
+.floating-book-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 /* Mobile Bottom Nav */
@@ -1625,9 +1669,19 @@ button, input {
     display: none;
   }
 
-  .floating-wa {
+  .floating-book-cta {
     bottom: 26px;
     right: 26px;
+  }
+
+  .logo-svg {
+    height: 38px;
+  }
+
+  .btn-header-book {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
   }
 
   .hero {
