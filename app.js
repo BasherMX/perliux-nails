@@ -185,7 +185,7 @@ const CONFIG = {
 const STORAGE_KEY = 'perliux_booking_state_v1';
 
 const state = {
-  activeCategory: 'unas',
+  activeCategory: 'all',
   galleryFilter: 'all',
   selectedServiceIds: [],
   selectedQuickTopics: [],
@@ -369,7 +369,10 @@ async function syncPublicIcsIfConfigured() {
    ========================================================================== */
 function renderServices() {
   const grid = document.getElementById('services-grid');
-  const items = CONFIG.services.filter((s) => s.category === state.activeCategory);
+  const items =
+    state.activeCategory === 'all'
+      ? CONFIG.services
+      : CONFIG.services.filter((s) => s.category === state.activeCategory);
 
   grid.innerHTML = items
     .map((service, idx) => {
@@ -802,6 +805,7 @@ function bindEvents() {
       t.setAttribute('aria-selected', String(isActive));
     });
     renderServices();
+    document.getElementById('services-grid').scrollTo({ left: 0, behavior: 'smooth' });
   });
 
   // Select / deselect service
@@ -892,6 +896,7 @@ function bindEvents() {
     state.galleryFilter = chip.dataset.galleryFilter;
     document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
     renderGallery();
+    document.getElementById('gallery-track').scrollTo({ left: 0, behavior: 'smooth' });
   });
 
   // Gallery lightbox open
@@ -929,6 +934,75 @@ function bindEvents() {
   });
 }
 
+function setupCarouselAutoplay(sectionSelector, trackId, prevId, nextId, intervalMs = 50000) {
+  const section = document.querySelector(sectionSelector);
+  const track = document.getElementById(trackId);
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  if (!section || !track) return;
+
+  let isPaused = false;
+  let timerId = null;
+
+  function getStepWidth() {
+    const firstCard = track.firstElementChild;
+    if (!firstCard) return 280;
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap || '14') || 14;
+    return firstCard.getBoundingClientRect().width + gap;
+  }
+
+  function stepCarousel(direction) {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 4) return;
+    const step = getStepWidth();
+    if (direction > 0 && track.scrollLeft >= maxScroll - 8) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (direction < 0 && track.scrollLeft <= 8) {
+      track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    } else {
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+  }
+
+  function restartTimer() {
+    if (timerId) clearInterval(timerId);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timerId = setInterval(() => {
+      const lightbox = document.getElementById('lightbox-modal');
+      const lightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+      if (!isPaused && !lightboxOpen && !document.hidden) {
+        stepCarousel(1);
+      }
+    }, intervalMs);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      stepCarousel(-1);
+      restartTimer();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      stepCarousel(1);
+      restartTimer();
+    });
+  }
+
+  section.addEventListener('pointerenter', () => { isPaused = true; });
+  section.addEventListener('pointerleave', () => {
+    if (!section.contains(document.activeElement)) isPaused = false;
+  });
+  section.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+  section.addEventListener('focusin', () => { isPaused = true; });
+  section.addEventListener('focusout', (e) => {
+    if (!section.contains(e.relatedTarget)) isPaused = false;
+  });
+
+  restartTimer();
+}
+
 function init() {
   loadState();
   renderEmbedsAndLocation();
@@ -939,6 +1013,8 @@ function init() {
   renderTimeSlots();
   renderPolicies();
   bindEvents();
+  setupCarouselAutoplay('#servicios', 'services-grid', 'services-prev', 'services-next', 50000);
+  setupCarouselAutoplay('#galeria', 'gallery-track', 'gallery-prev', 'gallery-next', 50000);
   initScrollObservers();
   syncPublicIcsIfConfigured();
 }

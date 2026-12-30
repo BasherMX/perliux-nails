@@ -64,8 +64,8 @@
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link">Inicio</a>
         <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#galeria" class="nav-link">Galería</a>
         <a href="#citas" class="nav-link">Citas</a>
+        <a href="#galeria" class="nav-link">Galería</a>
         <a href="#ubicacion" class="nav-link">Ubicación</a>
       </nav>
 
@@ -134,20 +134,27 @@
           <span class="eyebrow">Menú de Servicios</span>
           <h2 class="section-title">Elige tu momento de consentirte</h2>
           <p class="section-desc">
-            Selecciona uno o varios servicios para incluirlos automáticamente en tu solicitud de cita por WhatsApp.
+            Desliza el carrusel o filtra por categoría. Selecciona uno o varios servicios para incluirlos en tu cita.
           </p>
         </div>
 
-        <!-- Category Tabs -->
-        <div class="tabs-scroll reveal" role="tablist" aria-label="Categorías de servicios">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="unas">Uñas</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="pestanas">Pestañas</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="cejas">Cejas</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="paquetes">Paquetes</button>
+        <div class="carousel-controls-row reveal">
+          <!-- Category Tabs -->
+          <div class="tabs-scroll" role="tablist" aria-label="Categorías de servicios">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">Todo</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="unas">Uñas</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="pestanas">Pestañas</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="cejas">Cejas</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="paquetes">Paquetes</button>
+          </div>
+          <div class="carousel-arrows" aria-label="Controles del carrusel de servicios">
+            <button type="button" id="services-prev" class="carousel-arrow" aria-label="Servicio anterior">&#10094;</button>
+            <button type="button" id="services-next" class="carousel-arrow" aria-label="Siguiente servicio">&#10095;</button>
+          </div>
         </div>
 
-        <!-- Services Grid (Rendered by JS) -->
-        <div id="services-grid" class="services-grid" aria-live="polite"></div>
+        <!-- Services Carousel (Rendered by JS) -->
+        <div id="services-grid" class="services-grid carousel-track" aria-live="polite"></div>
 
         <!-- Sticky / Inline Selection Bar -->
         <div id="selection-summary-bar" class="selection-bar hidden" aria-live="polite">
@@ -157,27 +164,6 @@
           </div>
           <a href="#citas" class="btn btn-primary btn-sm">Ir a agendar</a>
         </div>
-      </div>
-    </section>
-
-    <!-- Galería Section -->
-    <section id="galeria" class="section section-gallery">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow">Portafolio Real</span>
-          <h2 class="section-title">Trabajos recientes en el estudio</h2>
-          <p class="section-desc">
-            Desliza o toca cualquier diseño para verlo en detalle. Todas las fotos son trabajos reales de Perliux Nails Art.
-          </p>
-        </div>
-
-        <div class="gallery-filters reveal" role="group" aria-label="Filtrar galería">
-          <button type="button" class="filter-chip active" data-gallery-filter="all">Todas</button>
-          <button type="button" class="filter-chip" data-gallery-filter="unas">Uñas</button>
-          <button type="button" class="filter-chip" data-gallery-filter="mirada">Pestañas y Cejas</button>
-        </div>
-
-        <div id="gallery-track" class="gallery-grid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -289,6 +275,33 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Galería / Trabajos recientes Section -->
+    <section id="galeria" class="section section-gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Portafolio Real</span>
+          <h2 class="section-title">Trabajos recientes en el estudio</h2>
+          <p class="section-desc">
+            Desliza el carrusel o toca cualquier diseño para verlo en detalle. Todas las fotos son trabajos reales de Perliux Nails Art.
+          </p>
+        </div>
+
+        <div class="carousel-controls-row reveal">
+          <div class="gallery-filters" role="group" aria-label="Filtrar galería">
+            <button type="button" class="filter-chip active" data-gallery-filter="all">Todo</button>
+            <button type="button" class="filter-chip" data-gallery-filter="unas">Uñas</button>
+            <button type="button" class="filter-chip" data-gallery-filter="mirada">Pestañas y Cejas</button>
+          </div>
+          <div class="carousel-arrows" aria-label="Controles del carrusel de trabajos">
+            <button type="button" id="gallery-prev" class="carousel-arrow" aria-label="Trabajo anterior">&#10094;</button>
+            <button type="button" id="gallery-next" class="carousel-arrow" aria-label="Siguiente trabajo">&#10095;</button>
+          </div>
+        </div>
+
+        <div id="gallery-track" class="gallery-grid carousel-track" aria-live="polite"></div>
       </div>
     </section>
 
