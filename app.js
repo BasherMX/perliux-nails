@@ -253,6 +253,16 @@ function getSelectedServices() {
   return CONFIG.services.filter((s) => state.selectedServiceIds.includes(s.id));
 }
 
+function isSlotPast(isoDate, timeLabel) {
+  const now = new Date();
+  const todayISO = toISODateLocal(now);
+  if (isoDate < todayISO) return true;
+  if (isoDate > todayISO) return false;
+  const slotHour = slotLabelTo24Hour(timeLabel);
+  if (slotHour === null) return false;
+  return slotHour <= now.getHours();
+}
+
 function isSlotOccupied(isoDate, timeLabel) {
   const manual = CONFIG.occupiedSlots[isoDate] || [];
   const fromIcs = state.icsOccupiedMap[isoDate] || [];
@@ -293,8 +303,13 @@ function loadState() {
     if (Array.isArray(parsed.selectedQuickTopics)) {
       state.selectedQuickTopics = parsed.selectedQuickTopics.filter((t) => CONFIG.quickGenericOptions.includes(t));
     }
-    if (typeof parsed.selectedDate === 'string') state.selectedDate = parsed.selectedDate;
-    if (typeof parsed.selectedTime === 'string') state.selectedTime = parsed.selectedTime;
+    if (typeof parsed.selectedDate === 'string') {
+      const todayISO = toISODateLocal(new Date());
+      state.selectedDate = parsed.selectedDate >= todayISO ? parsed.selectedDate : '';
+    }
+    if (typeof parsed.selectedTime === 'string' && state.selectedDate) {
+      state.selectedTime = isSlotPast(state.selectedDate, parsed.selectedTime) ? '' : parsed.selectedTime;
+    }
     if (typeof parsed.clientName === 'string') state.clientName = parsed.clientName;
   } catch {
     // Ignore malformed storage
@@ -481,7 +496,7 @@ function renderSelectedServicesInBooking() {
 
 function renderQuickDates() {
   const row = document.getElementById('quick-dates-row');
-  const dates = getNextAvailableDates(7);
+  const dates = getNextAvailableDates(5);
   const dateInput = document.getElementById('booking-date-input');
 
   if (!state.selectedDate) {
@@ -509,13 +524,18 @@ function renderQuickDates() {
 function renderTimeSlots() {
   const grid = document.getElementById('time-slots-grid');
   const selectedDateObj = parseISODateLocal(state.selectedDate);
+  const todayISO = toISODateLocal(new Date());
+  const isPastDate = Boolean(state.selectedDate && state.selectedDate < todayISO);
   const isClosed =
+    isPastDate ||
     (selectedDateObj && CONFIG.closedDays.includes(selectedDateObj.getDay())) ||
     CONFIG.closedDates.includes(state.selectedDate);
   const feedback = document.getElementById('date-feedback');
 
   if (isClosed) {
-    feedback.textContent = 'Este día el estudio permanece cerrado. Por favor elige otro día.';
+    feedback.textContent = isPastDate
+      ? 'No es posible agendar en fechas pasadas. Por favor elige hoy o una fecha próxima.'
+      : 'Este día el estudio permanece cerrado. Por favor elige otro día.';
     feedback.classList.remove('hidden');
     grid.innerHTML = '';
     state.selectedTime = '';
@@ -530,22 +550,30 @@ function renderTimeSlots() {
     ? availableOverride
     : (CONFIG.customDaySlots[state.selectedDate] || CONFIG.timeSlots);
 
-  if (state.selectedTime && (isSlotOccupied(state.selectedDate, state.selectedTime) || !daySlots.includes(state.selectedTime))) {
+  if (
+    state.selectedTime &&
+    (isSlotOccupied(state.selectedDate, state.selectedTime) ||
+      isSlotPast(state.selectedDate, state.selectedTime) ||
+      !daySlots.includes(state.selectedTime))
+  ) {
     state.selectedTime = '';
   }
 
   grid.innerHTML = daySlots
     .map((slot) => {
       const occupied = isSlotOccupied(state.selectedDate, slot);
-      const active = state.selectedTime === slot && !occupied;
+      const past = isSlotPast(state.selectedDate, slot);
+      const disabled = occupied || past;
+      const active = state.selectedTime === slot && !disabled;
+      const label = occupied ? `${slot} \u00B7 Ocupado` : (past ? `${slot} \u00B7 Pasado` : slot);
       return `
         <button
           type="button"
           class="time-pill ${active ? 'active' : ''}"
           data-time-slot="${slot}"
-          ${occupied ? 'disabled title="Horario ocupado"' : ''}
+          ${disabled ? `disabled title="${occupied ? 'Horario ocupado' : 'Horario pasado'}"` : ''}
         >
-          ${occupied ? `${slot} · Ocupado` : slot}
+          ${label}
         </button>
       `;
     })
@@ -584,9 +612,9 @@ function updateBookingPreviewAndCta() {
   `;
 
   if (!isReady) {
-    let tooltipMsg = 'Ingresa tu nombre y selecciona al menos un servicio';
-    if (!hasService && hasName) tooltipMsg = 'Selecciona al menos un servicio para continuar';
-    if (hasService && !hasName) tooltipMsg = 'Ingresa tu nombre para continuar';
+    let tooltipMsg = '\u26A0\uFE0F Escribe tu nombre y elige al menos un servicio para agendar';
+    if (!hasService && hasName) tooltipMsg = '\u26A0\uFE0F Selecciona al menos un servicio (U\u00F1as, Pesta\u00F1as o Cejas) para continuar';
+    if (hasService && !hasName) tooltipMsg = '\u26A0\uFE0F Escribe tu nombre en el paso 4 para continuar';
 
     cta.classList.add('is-disabled');
     cta.setAttribute('aria-disabled', 'true');
@@ -932,7 +960,13 @@ function bindEvents() {
   // Native date input
   document.getElementById('booking-date-input').addEventListener('change', (e) => {
     if (!e.target.value) return;
-    state.selectedDate = e.target.value;
+    const todayISO = toISODateLocal(new Date());
+    if (e.target.value < todayISO) {
+      e.target.value = todayISO;
+      state.selectedDate = todayISO;
+    } else {
+      state.selectedDate = e.target.value;
+    }
     saveState();
     renderQuickDates();
     renderTimeSlots();
