@@ -598,7 +598,7 @@ function updateBookingPreviewAndCta() {
 
 function renderGallery() {
   const track = document.getElementById('gallery-track');
-  const INITIAL_COUNT = 6;
+  const INITIAL_COUNT = 5;
 
   state.filteredGallery =
     state.galleryFilter === 'all'
